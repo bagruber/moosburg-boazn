@@ -1,0 +1,12 @@
+{
+  "name": "Boazn",
+  "short_name": "Boazn",
+  "description": "Wer in Moosburg noch offen hat. Prototyp, Platzhalter-Daten.",
+  "lang": "de",
+  "start_url": "./#/gast/heute",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1c1c1c",
+  "theme_color": "#1c1c1c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

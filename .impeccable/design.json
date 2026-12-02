@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "title": "Design System: Kanon bei Nacht",
+  "extensions": {
+    "inherits": {
+      "package": "moosburg-design",
+      "source": "node_modules/moosburg-design/css/theme.css",
+      "unchanged": ["red-*", "gold-*", "cream", "cream-dark", "ink", "ink-soft", "rb-1..rb-9", "font-display", "font-sans", "radius-sm..radius-2xl"],
+      "projectAdds": "Nachtrollen ground/surface/surface-2/line/fg/fg-2/fg-3/lit/lit-fg/on-lit/action/on-action/band/on-band/on-band-2 in src/index.css, gesetzt über data-theme"
+    },
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Tinte", "canonical": "#1c1c1c", "tonalRamp": ["#121211", "#1c1c1c", "#262422", "#312e2a", "#45413b", "#a39c90", "#cfc8bb", "#faf7f2"] },
+      "surface": { "role": "neutral", "displayName": "Fläche", "canonical": "#262422" },
+      "surface-2": { "role": "neutral", "displayName": "Fläche 2", "canonical": "#312e2a" },
+      "line": { "role": "neutral", "displayName": "Linie", "canonical": "#45413b" },
+      "fg": { "role": "neutral", "displayName": "Creme", "canonical": "#faf7f2" },
+      "fg-2": { "role": "neutral", "displayName": "Zweitschrift", "canonical": "#cfc8bb" },
+      "fg-3": { "role": "neutral", "displayName": "Leise Schrift", "canonical": "#a39c90" },
+      "lit": { "role": "primary", "displayName": "Lampengold", "canonical": "#b8964e", "tonalRamp": ["#6e5a30", "#967a40", "#b8964e", "#e8d5a3", "#f6ecd5"] },
+      "lit-fg": { "role": "primary", "displayName": "Goldschrift", "canonical": "#e8d5a3" },
+      "on-lit": { "role": "primary", "displayName": "Tinte auf Gold", "canonical": "#1c1c1c" },
+      "action": { "role": "secondary", "displayName": "Signalrot", "canonical": "#c8102e", "tonalRamp": ["#52060f", "#6d0818", "#a50d24", "#b00e28", "#c8102e", "#fbe5e9", "#fdf3f5"] },
+      "on-action": { "role": "secondary", "displayName": "Creme auf Rot", "canonical": "#faf7f2" },
+      "band": { "role": "secondary", "displayName": "Tiefrot-Band", "canonical": "#6d0818" },
+      "on-band": { "role": "secondary", "displayName": "Creme auf Band", "canonical": "#faf7f2" },
+      "on-band-2": { "role": "secondary", "displayName": "Gold auf Band", "canonical": "#e8d5a3" },
+      "coaster-card": { "role": "neutral", "displayName": "Bierdeckel-Karton", "canonical": "#f1ece1" },
+      "coaster-ink-soft": { "role": "neutral", "displayName": "Kartongrau", "canonical": "#555555" },
+      "print-ground": { "role": "neutral", "displayName": "Druck-Creme", "canonical": "#faf7f2" },
+      "print-ink": { "role": "neutral", "displayName": "Druckschwarz", "canonical": "#1c1c1c" },
+      "stage": { "role": "neutral", "displayName": "Bühne", "canonical": "#121211" }
+    },
+    "themes": {
+      "status": "Drei Varianten umschaltbar, nicht entschieden. Hauptvariante tinte.",
+      "tinte": { "ground": "#1c1c1c", "surface": "#262422", "surface-2": "#312e2a", "line": "#45413b", "fg": "#faf7f2", "fg-2": "#cfc8bb", "fg-3": "#a39c90", "lit": "#b8964e", "lit-fg": "#e8d5a3", "on-lit": "#1c1c1c", "action": "#c8102e", "on-action": "#faf7f2", "band": "#6d0818", "on-band": "#faf7f2", "on-band-2": "#e8d5a3" },
+      "tiefrot": { "ground": "#52060f", "surface": "#67091a", "surface-2": "#7a1426", "line": "#962c3e", "fg": "#faf7f2", "fg-2": "#f1d8d0", "fg-3": "#ddb1a9", "lit": "#e8d5a3", "lit-fg": "#e8d5a3", "on-lit": "#52060f", "action": "#faf7f2", "on-action": "#6d0818", "band": "#1c1c1c", "on-band": "#faf7f2", "on-band-2": "#e8d5a3" },
+      "tag": { "ground": "#faf7f2", "surface": "#f1ece1", "surface-2": "#e7e0d2", "line": "#d6cfc0", "fg": "#1c1c1c", "fg-2": "#555555", "fg-3": "#625e56", "lit": "#6e5a30", "lit-fg": "#6e5a30", "on-lit": "#faf7f2", "action": "#c8102e", "on-action": "#faf7f2", "band": "#6d0818", "on-band": "#faf7f2", "on-band-2": "#e8d5a3" }
+    },
+    "startCompositions": {
+      "status": "Drei Kompositionen umschaltbar, nicht entschieden. Standard deckel.",
+      "options": ["deckel", "achse", "fenster"]
+    },
+    "barColors": {
+      "rule": "Je Bar zwei Stufen: night für dunklen Grund (6,3 bis 7,1:1 auf Tinte), day für Karton und Druck (5,4 bis 6,0:1 auf cream-dark). Werte in src/data/demo.ts sind Platzhalter.",
+      "placeholders": [
+        { "night": "#63b5a8", "day": "#1f6b60" },
+        { "night": "#d8a35a", "day": "#7f5317" },
+        { "night": "#df7f5f", "day": "#973b22" },
+        { "night": "#ad90da", "day": "#5a3f8c" },
+        { "night": "#84a7e3", "day": "#2d4f8e" }
+      ]
+    },
+    "contrast": [
+      { "pair": "lit #b8964e auf ground #1c1c1c", "ratio": 6.1 },
+      { "pair": "action #c8102e auf ground #1c1c1c", "ratio": 2.9, "note": "nur Fläche" },
+      { "pair": "on-action #faf7f2 auf action #c8102e", "ratio": 5.5 },
+      { "pair": "fg-3 #a39c90 auf surface-2 #312e2a", "ratio": 5.0 },
+      { "pair": "rb-9 #1a1a1a auf ground #1c1c1c", "ratio": 1.02, "note": "offene Kanon-Frage" }
+    ],
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titel von Vollbild-Momenten und große Zahlen; Schließzeit auf dem Bierdeckel in derselben Zeichnung bei 1.875rem." },
+      "headline": { "displayName": "Status-Satz", "purpose": "Der Satz oben auf Heute, text-wrap balance." },
+      "title": { "displayName": "Titel", "purpose": "Screen-Titel; Abschnittsköpfe bei 1.3125rem; Barnamen immer in der Serife." },
+      "body": { "displayName": "Body", "purpose": "Fließtext und Bedienelemente." },
+      "body-strong": { "displayName": "Zeilentitel", "purpose": "Titel in Zeilen, Unterzeile 0.875rem in fg-2." },
+      "meta": { "displayName": "Meta", "purpose": "Zeiten und Gruppenbezeichner in fg-3." },
+      "label": { "displayName": "Aufkleber", "purpose": "Aufkleber-Schrift mit Versalziffern." }
+    },
+    "shadows": [
+      { "name": "sticker", "value": "0 2px 6px rgb(0 0 0 / 0.35)", "purpose": "Aufkleber, Zettel an der Tür." },
+      { "name": "coaster", "value": "0 12px 26px rgb(0 0 0 / 0.45), inset 0 0 0 1px #d6cfc0, inset 0 -3px 0 #e4dccb", "purpose": "Bierdeckel aus Karton auf dem Tisch." },
+      { "name": "tab-code", "value": "0 6px 18px rgb(0 0 0 / 0.45)", "purpose": "Code-Knopf in der Tab-Leiste, mit 4px Ring in ground." },
+      { "name": "merch-object", "value": "0 14px 30px rgb(0 0 0 / 0.5)", "purpose": "Gästekarte, Anhänger und Drucksachen in den Material-Mockups." }
+    ],
+    "motion": [
+      { "name": "stempel", "value": "620ms cubic-bezier(0.2, 0.9, 0.25, 1)", "purpose": "Die eine erzählende Bewegung: Stempelmarke landet beim Check-in aus scale(1.9) rotate(-18deg) auf --neigung (-8deg) mit Nachfedern. Entfällt bei prefers-reduced-motion." },
+      { "name": "abdruck", "value": "900ms ease-out, 260ms delay", "purpose": "Abdruck-Ring unter der Landung, breitet sich aus und verblasst." },
+      { "name": "laufband", "value": "900ms linear infinite", "purpose": "Fälschungsschutz auf dem Einlöse-Beleg; bei reduzierter Bewegung 4s." },
+      { "name": "press", "value": "150ms, scale(0.98)", "purpose": "Druck auf Buttons; Deckel 0.97, Code-Knopf 0.95." }
+    ],
+    "filters": [
+      { "name": "ink", "purpose": "Gummistempelkante für Stempel unter etwa 150px (feTurbulence 0.9 plus Fleckmaske)." },
+      { "name": "ink-gross", "purpose": "Gröbere, flachere Kante ab etwa 150px, damit der Rand nicht zu Fell wird." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "390px", "note": "Gestaltungsgröße im gezeichneten Telefon, 390 x 844." }
+    ],
+    "openQuestions": [
+      "rb-9 (#1a1a1a) verschwindet auf Tinte (1,02:1); wartet auf eine Regel für dunkle Gründe in moosburg-design.",
+      "K11 (keine Betriebsnamen in Zeichnungen) kollidiert mit Stempelring und Bierdeckel, deren Inhalt der Barname ist.",
+      "Kanon bei Nacht ist noch nicht als drittes Profil in moosburg-design eingetragen."
+    ]
+  },
+  "components": [
+    {
+      "name": "Button Action",
+      "kind": "button",
+      "refersTo": "button-action",
+      "description": "Hauptaktion als Signalrot-Fläche mit Creme.",
+      "html": "<button class=\"ds-btn ds-btn-action\">Letzte Runde setzen</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 16px; border:0; border-radius:6px; font-family:'Atkinson Hyperlegible Next Variable','Atkinson Hyperlegible Next',system-ui,sans-serif; font-size:0.9375rem; font-weight:600; cursor:pointer; transition:background 150ms, transform 150ms, filter 150ms; } .ds-btn:active { transform:scale(0.98); } .ds-btn:focus-visible { outline:2px solid #b8964e; outline-offset:2px; } .ds-btn-action { background:#c8102e; color:#faf7f2; } .ds-btn-action:hover { filter:brightness(1.1); }"
+    },
+    {
+      "name": "Button Lit",
+      "kind": "button",
+      "refersTo": "button-lit",
+      "description": "Gold-Fläche mit Tinte, für aktive und offene Zustände.",
+      "html": "<button class=\"ds-btn-lit\">Code zeigen</button>",
+      "css": ".ds-btn-lit { display:inline-flex; align-items:center; height:44px; padding:0 16px; border:0; border-radius:6px; background:#b8964e; color:#1c1c1c; font-family:'Atkinson Hyperlegible Next Variable',system-ui,sans-serif; font-size:0.9375rem; font-weight:600; cursor:pointer; transition:filter 150ms, transform 150ms; } .ds-btn-lit:hover { filter:brightness(1.1); } .ds-btn-lit:active { transform:scale(0.98); } .ds-btn-lit:focus-visible { outline:2px solid #b8964e; outline-offset:2px; }"
+    },
+    {
+      "name": "Button Quiet",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Nebenaktion auf Fläche mit Linie.",
+      "html": "<button class=\"ds-btn-quiet\">Monat kopieren</button>",
+      "css": ".ds-btn-quiet { display:inline-flex; align-items:center; height:44px; padding:0 16px; border:1px solid #45413b; border-radius:6px; background:#262422; color:#faf7f2; font-family:'Atkinson Hyperlegible Next Variable',system-ui,sans-serif; font-size:0.9375rem; font-weight:600; cursor:pointer; transition:background 150ms, transform 150ms; } .ds-btn-quiet:hover { background:#312e2a; } .ds-btn-quiet:active { transform:scale(0.98); } .ds-btn-quiet:focus-visible { outline:2px solid #b8964e; outline-offset:2px; }"
+    },
+    {
+      "name": "Aufkleber",
+      "kind": "chip",
+      "refersTo": "sticker-action",
+      "description": "Ehrlicher Status als schräg aufgeklebter Zettel.",
+      "html": "<span class=\"ds-sticker ds-sticker-action\">Letzte Runde</span> <span class=\"ds-sticker ds-sticker-plain\">Küche zu</span> <span class=\"ds-sticker ds-sticker-lit\">bis 03:00</span>",
+      "css": ".ds-sticker { display:inline-flex; align-items:center; white-space:nowrap; padding:3px 6px; border-radius:3px; font-family:'Atkinson Hyperlegible Next Variable',system-ui,sans-serif; font-size:0.75rem; font-weight:700; line-height:1; font-variant-numeric:lining-nums tabular-nums; box-shadow:0 2px 6px rgb(0 0 0 / 0.35); margin:6px; } .ds-sticker-action { background:#c8102e; color:#faf7f2; transform:rotate(-3deg); } .ds-sticker-plain { background:#312e2a; color:#faf7f2; box-shadow:0 2px 6px rgb(0 0 0 / 0.35), 0 0 0 1px #45413b; transform:rotate(4deg); } .ds-sticker-lit { background:#b8964e; color:#1c1c1c; transform:rotate(-6deg); }"
+    },
+    {
+      "name": "Bierdeckel",
+      "kind": "custom",
+      "refersTo": "coaster",
+      "description": "Runder Karton auf dem dunklen Grund, in der Tagstufe der Barfarbe bedruckt.",
+      "html": "<button class=\"ds-coaster\"><span class=\"ds-coaster-ring\"></span><span class=\"ds-coaster-dash\"></span><span class=\"ds-coaster-body\"><span class=\"ds-coaster-name\">Zum Krug</span><span class=\"ds-coaster-time\">02:00</span><span class=\"ds-coaster-sub\">noch 3 Std.</span></span><span class=\"ds-coaster-flag\">Letzte Runde</span></button>",
+      "css": ".ds-coaster { position:relative; display:grid; place-items:center; width:168px; height:168px; border:0; border-radius:9999px; background:#f1ece1; color:#1c1c1c; text-align:center; cursor:pointer; box-shadow:0 12px 26px rgb(0 0 0 / 0.45), inset 0 0 0 1px #d6cfc0, inset 0 -3px 0 #e4dccb; transition:transform 200ms; } .ds-coaster:active { transform:scale(0.97); } .ds-coaster:focus-visible { outline:2px solid #b8964e; outline-offset:2px; } .ds-coaster-ring { position:absolute; inset:6px; border-radius:9999px; border:3px solid #1f6b60; } .ds-coaster-dash { position:absolute; inset:13px; border-radius:9999px; border:1px dashed #1f6b60; opacity:0.55; } .ds-coaster-body { display:flex; flex-direction:column; align-items:center; } .ds-coaster-name { font-family:'Source Serif 4 Variable',Georgia,serif; font-size:0.9375rem; font-weight:600; } .ds-coaster-time { font-family:'Source Serif 4 Variable',Georgia,serif; font-variation-settings:'opsz' 60; font-size:1.875rem; font-weight:600; line-height:1.05; font-variant-numeric:lining-nums tabular-nums; } .ds-coaster-sub { font-family:'Atkinson Hyperlegible Next Variable',system-ui,sans-serif; font-size:0.75rem; font-weight:600; color:#555555; } .ds-coaster-flag { position:absolute; right:-4px; top:12px; padding:3px 6px; border-radius:3px; background:#c8102e; color:#faf7f2; font-family:'Atkinson Hyperlegible Next Variable',system-ui,sans-serif; font-size:0.75rem; font-weight:700; line-height:1; transform:rotate(8deg); box-shadow:0 2px 6px rgb(0 0 0 / 0.35); }"
+    },
+    {
+      "name": "Karte",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flacher Container auf surface, 8px Ecke, kein Schatten.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-title\">Awareness</p><p class=\"ds-card-sub\">Wenn dir etwas komisch vorkommt: hier Hilfe holen.</p></div>",
+      "css": ".ds-card { background:#262422; color:#faf7f2; border-radius:8px; padding:16px; max-width:340px; font-family:'Atkinson Hyperlegible Next Variable',system-ui,sans-serif; } .ds-card-title { margin:0; font-size:1rem; font-weight:600; } .ds-card-sub { margin:2px 0 0; font-size:0.875rem; color:#cfc8bb; }"
+    },
+    {
+      "name": "Tab-Leiste",
+      "kind": "nav",
+      "refersTo": "tab-code",
+      "description": "Fünf Ziele, mittig der Code-Knopf als 60px-Goldkreis.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab ds-tab-on\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M14 3a7 7 0 1 0 7 9.5A8 8 0 0 1 14 3z\"/></svg>Heute</button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><rect x=\"4\" y=\"5\" width=\"16\" height=\"15\" rx=\"1\"/><path d=\"M4 9h16\"/></svg>Events</button><button class=\"ds-tab-code\" aria-label=\"Code\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"4\" y=\"4\" width=\"6\" height=\"6\"/><rect x=\"14\" y=\"4\" width=\"6\" height=\"6\"/><rect x=\"4\" y=\"14\" width=\"6\" height=\"6\"/><path d=\"M14 14h2v2h-2zM18 18h2v2h-2z\"/></svg></button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg>Pass</button><button class=\"ds-tab\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg>Mehr</button></nav>",
+      "css": ".ds-tabs { display:flex; align-items:flex-end; justify-content:space-around; width:390px; padding:6px 8px 10px; background:#1c1c1c; border-top:1px solid #45413b; } .ds-tab { display:flex; flex-direction:column; align-items:center; gap:4px; width:64px; padding:4px 0; border:0; background:none; color:#a39c90; font-family:'Atkinson Hyperlegible Next Variable',system-ui,sans-serif; font-size:0.6875rem; font-weight:600; cursor:pointer; } .ds-tab:hover { color:#cfc8bb; } .ds-tab-on { color:#faf7f2; } .ds-tab:focus-visible, .ds-tab-code:focus-visible { outline:2px solid #b8964e; outline-offset:2px; border-radius:4px; } .ds-tab-code { display:grid; place-items:center; width:60px; height:60px; margin-top:-20px; border:0; border-radius:9999px; background:#b8964e; color:#1c1c1c; box-shadow:0 6px 18px rgb(0 0 0 / 0.45), 0 0 0 4px #1c1c1c; cursor:pointer; transition:transform 150ms; } .ds-tab-code:active { transform:scale(0.95); }"
+    },
+    {
+      "name": "Toggle",
+      "kind": "input",
+      "refersTo": "toggle",
+      "description": "Schalter: an Gold mit Tinte-Knopf, aus surface-2 mit Linienring.",
+      "html": "<button class=\"ds-toggle\" role=\"switch\" aria-checked=\"true\" aria-label=\"Küche zu\"><span></span></button> <button class=\"ds-toggle\" role=\"switch\" aria-checked=\"false\" aria-label=\"Letzte Runde\"><span></span></button>",
+      "css": ".ds-toggle { position:relative; width:48px; height:28px; border:0; border-radius:9999px; background:#312e2a; box-shadow:0 0 0 1px #45413b; cursor:pointer; transition:background 200ms; } .ds-toggle span { position:absolute; top:4px; left:4px; width:20px; height:20px; border-radius:9999px; background:#a39c90; transition:left 200ms; } .ds-toggle[aria-checked=true] { background:#b8964e; box-shadow:none; } .ds-toggle[aria-checked=true] span { left:24px; background:#1c1c1c; } .ds-toggle:focus-visible { outline:2px solid #b8964e; outline-offset:2px; }"
+    },
+    {
+      "name": "Band für gemeinsame Feste",
+      "kind": "custom",
+      "refersTo": "band-joint",
+      "description": "Ganzbreites Tiefrot-Band für Events mehrerer Bars, höchstens eins je Screen.",
+      "html": "<button class=\"ds-band\"><span class=\"ds-band-meta\">Sa, 19:00 · alle fünf Bars</span><span class=\"ds-band-title\">Kneipennacht</span></button>",
+      "css": ".ds-band { display:block; width:390px; padding:20px; border:0; background:#6d0818; color:#faf7f2; text-align:left; cursor:pointer; transition:filter 150ms; } .ds-band:hover { filter:brightness(1.1); } .ds-band:focus-visible { outline:2px solid #b8964e; outline-offset:2px; } .ds-band-meta { display:block; font-family:'Atkinson Hyperlegible Next Variable',system-ui,sans-serif; font-size:0.8125rem; font-weight:600; color:#e8d5a3; font-variant-numeric:lining-nums tabular-nums; } .ds-band-title { display:block; margin-top:4px; font-family:'Source Serif 4 Variable',Georgia,serif; font-variation-settings:'opsz' 36; font-size:1.5rem; font-weight:600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Der Kanon mit ausgeschaltetem Licht",
+    "overview": "Drittes Anwendungsprofil des Moosburg-Kanons neben „Auftritt“ und „Werkzeug“, als projekt-lokale Erweiterung von `moosburg-design`. Die Grund-Tokens (Rot, Gold, Creme, Tinte, Rainbow-Stripe, Schriften, Radien) werden unverändert importiert (`src/index.css`, `@import \"moosburg-design/css/theme.css\"`); dieses Projekt fügt nur Rollen für dunklen Grund hinzu, drei Flächenstufen auf Tinte und zwei Kontrast-Umkehrungen. Alle Screens sprechen ausschließlich die Rollen an; welches Thema gilt, setzt `data-theme` an einem Vorfahren.\n\nFünf Bars stehen als Gleiche auf einer gemeinsamen Nachttafel. Unruhe kommt aus Material, nicht aus Licht: Gummistempel mit Tintenkante, runde Bierdeckel aus Karton, schräg aufgeklebte Zettel. Kein Neon, kein Glow, keine Verläufe. Gedrucktes und Merch laufen auf Creme, also Kanon bei Tag.\n\nDas System ist ausdrücklich **nicht entschieden**: drei Themen-Varianten und drei Startscreen-Kompositionen sind im Prototyp umschaltbar, bis Benedict wählt. „Tinte“ ist die Hauptvariante und steht deshalb in den Tokens oben.",
+    "keyCharacteristics": [
+      "Erbt den Kanon unverändert, ergänzt Nachtrollen in `src/index.css`.",
+      "Gold-500 wird auf Tinte zum Licht (offen, aktiv), Rot-500 nur als Fläche.",
+      "Materialsprache Stempel, Bierdeckel, Aufkleber; Tiefe nur an physischen Objekten.",
+      "Barfarben sind Bühne, nicht Marke der Plattform.",
+      "Eine einzige erzählende Bewegung: der Stempel, der landet."
+    ],
+    "rules": [
+      { "name": "The Lamp Rule", "body": "Gold-500 ist auf Creme als Text verboten (Kanon) und auf Tinte das Licht. Es bedeutet „offen“ oder „aktiv“, nie Dekoration.", "section": "colors" },
+      { "name": "The Red-Is-Fill Rule", "body": "Rot-500 erreicht auf Tinte nur 2,9:1. Auf dunklem Grund steht es ausschließlich als Fläche mit Creme darauf, nie als Text, Linie oder Icon-Farbe.", "section": "colors" },
+      { "name": "The Stage-Not-Brand Rule", "body": "Barfarben färben nur, was der Bar gehört: Stempelmarke, Druck auf dem Bierdeckel, Balken auf der Nachtachse, Fenster der Fassade. Rahmen, Navigation und Aktionen bleiben in den Plattformrollen, damit keine Bar die Plattform übernimmt.", "section": "colors" },
+      { "name": "The Roles-Only Rule", "body": "Screens nennen Rollen (`bg-surface`, `text-lit-fg`), keine Hexwerte. Ausnahmen sind physische Objekte mit fester Farbe: Bierdeckel, Druck und Merch, die Abfahrtstafel im Heimweg, QR-Attrappe.", "section": "colors" },
+      { "name": "The Lining Figures Rule", "body": "Uhrzeiten, Kennzahlen, Telefonnummern tragen `lining-nums tabular-nums` (Klasse `nums`), wie im Kanon.", "section": "typography" },
+      { "name": "The No Capitals Rule", "body": "Keine Versalzeilen, kein Sperrsatz für Bezeichner; Rangfolge entsteht über Schnitt, Größe und Farbstufe.", "section": "typography" },
+      { "name": "The Objects-Cast-Shadows Rule", "body": "Nur Bierdeckel, Aufkleber, Code-Knopf und Merch-Objekte in den Mockups werfen Schatten. Karten, Zeilen und Bänder bleiben flach.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** Farben nur über die Rollen ansprechen, damit alle drei Themen greifen.",
+      "**Do** Gold-500 auf Tinte für „offen“ und „aktiv“ einsetzen, Rot-500 nur als Fläche mit Creme darauf.",
+      "**Do** Barfarben in der Nachtstufe auf dunklem Grund, in der Tagstufe auf Karton und Druck.",
+      "**Do** Status als Aufkleber zeigen, auch die negativen: „Letzte Runde“, „Küche zu“.",
+      "**Do** Druck und Merch auf Creme setzen (Kanon bei Tag), mit Tinte und der Tagstufe der Barfarbe.",
+      "**Do** den Rainbow-Stripe 4px im Kopf, neun Segmente, nie als Verlauf."
+    ],
+    "donts": [
+      "**Don't** Neon, Glow oder weiche Farbverläufe auf Schwarz; Unruhe kommt aus Stempel, Karton und Zettel.",
+      "**Don't** Listing-Karten mit Foto oben oder eine Gutscheinwand.",
+      "**Don't** Rot-500 als Text, Linie oder Kontur auf Tinte (2,9:1).",
+      "**Don't** eine Barfarbe auf Rahmen, Navigation oder Plattform-Aktionen.",
+      "**Don't** eine zweite erzählende Bewegung neben der Stempel-Landung.",
+      "**Don't** Schatten auf Karten oder Flächen; nur Objekte werfen welche."
+    ]
+  }
+}

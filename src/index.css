@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+
+/* Grund-Tokens aus dem gemeinsamen Kanon: github.com/bagruber/moosburg-design */
+@import "moosburg-design/css/theme.css";
+
+/* Kanon bei Nacht. Die Bildschirme sprechen nur diese Rollen an; welches
+   Thema gilt, setzt das Attribut data-theme an einem Vorfahren. So lassen
+   sich die drei Varianten auf dem Board nebeneinander zeigen, ohne dass ein
+   Screen davon weiß. Aus dem Kanon stammen Grund, Creme, Gold, Rot und
+   Tiefrot. Eigene Setzungen dieses Projekts, weil der Kanon nur hellen Grund
+   mit dunklen Bändern kennt: die Flächenstufen, Linien und die Zweit- und
+   Drittschrift auf dunklem Grund (Tinte und Tiefrot), dazu in „Tag“
+   surface-2, line und fg-3 (#625e56 statt ink-muted #6f6b63, weil fg-3 dort
+   auch auf surface stehen muss). Alle Paare stehen gemessen auf dem Board. */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-lit: var(--lit);
+  --color-lit-fg: var(--lit-fg);
+  --color-on-lit: var(--on-lit);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+  --color-on-band-2: var(--on-band-2);
+}
+
+/* Tinte: die Hauptvariante. Grund ist Kanon-Tinte. Gold-500 ist auf Creme als
+   Text verboten, auf Tinte erreicht es 6,1:1 und trägt hier das Licht (offen,
+   aktiv). Rot-500 fällt auf Tinte auf 2,9:1 und steht deshalb nur als Fläche
+   mit Creme darauf (5,5:1), nie als Text oder Linie. */
+[data-theme="tinte"] {
+  --ground: #1c1c1c;
+  --surface: #262422;
+  --surface-2: #312e2a;
+  --line: #45413b;
+  --fg: #faf7f2;
+  --fg-2: #cfc8bb;
+  --fg-3: #a39c90;
+  --lit: #b8964e;
+  --lit-fg: #e8d5a3;
+  --on-lit: #1c1c1c;
+  --action: #c8102e;
+  --on-action: #faf7f2;
+  --band: #6d0818;
+  --on-band: #faf7f2;
+  --on-band-2: #e8d5a3;
+  color-scheme: dark;
+}
+
+/* Tiefrot: festlicher, Grund red-950 aus der Portal-Probe. Die Aktion dreht
+   sich um (Creme-Fläche, tiefrote Schrift), weil Rot auf Rot verschwände;
+   das Band für gemeinsame Feste wird hier Tinte. */
+[data-theme="tiefrot"] {
+  --ground: #52060f;
+  --surface: #67091a;
+  --surface-2: #7a1426;
+  --line: #962c3e;
+  --fg: #faf7f2;
+  --fg-2: #f1d8d0;
+  --fg-3: #ddb1a9;
+  --lit: #e8d5a3;
+  --lit-fg: #e8d5a3;
+  --on-lit: #52060f;
+  --action: #faf7f2;
+  --on-action: #6d0818;
+  --band: #1c1c1c;
+  --on-band: #faf7f2;
+  --on-band-2: #e8d5a3;
+  color-scheme: dark;
+}
+
+/* Tag: der Kanon, wie er auf moosburg.eu steht. Für den Vergleich, für
+   Nachmittage im Freien und für alles Gedruckte. */
+[data-theme="tag"] {
+  --ground: #faf7f2;
+  --surface: #f1ece1;
+  --surface-2: #e7e0d2;
+  --line: #d6cfc0;
+  --fg: #1c1c1c;
+  --fg-2: #555555;
+  --fg-3: #625e56;
+  --lit: #6e5a30;
+  --lit-fg: #6e5a30;
+  --on-lit: #faf7f2;
+  --action: #c8102e;
+  --on-action: #faf7f2;
+  --band: #6d0818;
+  --on-band: #faf7f2;
+  --on-band-2: #e8d5a3;
+  color-scheme: light;
+}
+
+/* Grundregeln in der Base-Ebene: Ungeschichtetes CSS schlüge in Tailwind v4
+   jede Utility, ein `button { color: inherit }` färbte sonst alle Knöpfe um. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: #121211;
+    color: #faf7f2;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :where(a, button, select, textarea, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--lit, #b8964e);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* Versalziffern für Zeiten, Kennzahlen, Telefonnummern (Kanon-Regel). */
+.nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.01em;
+}
+
+[data-theme] ::selection {
+  background: var(--lit);
+  color: var(--on-lit);
+}
+
+[data-theme] {
+  caret-color: var(--lit);
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+
+
+/* Waagrechte Reihen ohne sichtbare Leiste, aber mit Wischen und Tastatur. */
+.reihe {
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+.reihe::-webkit-scrollbar {
+  display: none;
+}
+.reihe > * {
+  scroll-snap-align: start;
+}
+
+/* Der Stempel, der beim Check-in landet: die eine Bewegung, die der
+   Prototyp sich erlaubt. Kommt aus etwas Höhe, setzt mit leichtem Nachfedern
+   auf und dreht sich dabei in seine Schräglage. */
+@keyframes stempel {
+  0% {
+    opacity: 0;
+    transform: scale(1.9) rotate(-18deg);
+    filter: blur(3px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.94) rotate(var(--neigung, -7deg));
+    filter: blur(0);
+  }
+  72% {
+    transform: scale(1.03) rotate(var(--neigung, -7deg));
+  }
+  100% {
+    transform: scale(1) rotate(var(--neigung, -7deg));
+  }
+}
+.stempel-landet {
+  animation: stempel 620ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes abdruck {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.abdruck {
+  animation: abdruck 900ms 260ms ease-out both;
+}
+
+/* Laufband auf dem Einlöse-Beleg: bewegt sich nur, solange der Beleg echt
+   ist. Ein Bildschirmfoto steht still. */
+@keyframes laufen {
+  to {
+    background-position: 28px 0;
+  }
+}
+.laufband {
+  background-image: repeating-linear-gradient(-45deg, #c8102e 0 7px, #faf7f2 7px 14px);
+  background-size: 28px 100%;
+  animation: laufen 900ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stempel-landet,
+  .abdruck {
+    animation: none;
+  }
+  .laufband {
+    animation-duration: 4s;
+  }
+}
+
+/* Gedrucktes und Merch: echte Maße, verkleinert gezeigt. */
+.druck {
+  font-family: var(--font-sans);
+  color: #1c1c1c;
+  background: #faf7f2;
+}

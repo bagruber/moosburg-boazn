@@ -1,0 +1,11 @@
+# Prototyp für die Gespräche mit den Wirten: nicht indexieren. Der Header
+# greift auch für JSON, Bilder und Schriften, die das Meta-Tag in index.html
+# nicht erreicht. Bewusst kein Eintrag in robots.txt: ein Disallow verhindert,
+# dass Crawler das noindex überhaupt sehen, und nennt den Pfad öffentlich.
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# Hash-Routing: Es gibt nur index.html, deshalb keine SPA-Weiterleitung.
+# Für das spätere Thekengerät (QR-Scan per Kamera) muss hier die serverweite
+# Permissions-Policy überschrieben werden, siehe NOTES.md.
