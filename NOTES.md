@@ -28,14 +28,12 @@ Entscheidungen und Stand. Das Briefing steht in `BRIEFING.md`, die Produktbeschr
 
 ## Deployment auf moosburg.eu/boazn/
 
-Vorbereitet, noch nicht live. Workflow `.github/workflows/moosburg-eu.yml` nach dem Muster von `innenstadt`.
+Live seit 2. Dezember 2026: https://moosburg.eu/boazn/ (Board) und `#/gast/heute` (Prototyp). Push auf `main` deployt, Workflow `.github/workflows/moosburg-eu.yml` nach dem Muster von `innenstadt`.
 
-Fehlt noch, alles außerhalb dieses Repos:
-
-1. hPanel: FTP-Konto `boazn` mit Verzeichnis `public_html/boazn`.
-2. Secrets `FTP_HOST` (`srv1973.hstgr.io`), `FTP_USER` (voller Name `u…….boazn`), `FTP_PASSWORD` in diesem Repo, dann den Workflow „FTP-Zugang prüfen“ von Hand starten.
-3. Im Repo `moosburg-eu` den Ordner `boazn` in die `exclude`-Liste von `moosburg-eu.yml` eintragen.
-4. Nicht in Portal, `sitemap.xml` oder `llms.txt` aufnehmen.
+- FTP-Konto `boazn` in hPanel, Verzeichnis `public_html/boazn`. Secrets `FTP_HOST` (`srv1973.hstgr.io`), `FTP_USER` (der volle Kontoname mit Punkt vor `boazn`), `FTP_PASSWORD`. „FTP-Zugang prüfen“ testet die Anmeldung, ohne hochzuladen; ein falscher Kontoname zeigt sich dort als `530`.
+- `boazn/**` steht in der `exclude`-Liste von `moosburg-eu.yml` (moosburg-eu `ca3a5cd`).
+- Erster Upload: zweimal `ECONNRESET (data socket)` beim ersten Ordner, wie im Klimaportal. Durchgegangen ist ein manueller Lauf mit ausführlichem Log (Schalter `ausfuehrlich` beim Start über *Actions → Run workflow*). Seitdem liegt die Statusdatei auf dem Server.
+- Nicht in Portal, `sitemap.xml` oder `llms.txt` aufnehmen.
 
 Nicht auffindbar heißt hier: `noindex` per Meta-Tag und `X-Robots-Tag` (`public/.htaccess`), kein Link. Es heißt nicht geschützt: Wer den Link hat, kommt rein.
 
