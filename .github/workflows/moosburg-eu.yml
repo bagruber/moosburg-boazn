@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      ausfuehrlich:
+        description: "Ausführliches Log. Hilft, wenn der erste Deploy mit ECONNRESET (data socket) abbricht."
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-boazn
@@ -66,3 +71,8 @@ jobs:
           # erst spät an.
           # dangerous-clean-slate bleibt aus, siehe moosburg-eu/BRIEFING.md.
           timeout: 120000
+          # Beim ersten Deploy fehlt die Statusdatei .ftp-deploy-sync-state.json,
+          # und der Upload riss zweimal beim ersten Ordner ab. Ein Lauf mit
+          # ausführlichem Log ging im Klimaportal durch (klimaportal/PLATTFORM.md).
+          # Bei einem Push bleibt es beim normalen Log.
+          log-level: ${{ inputs.ausfuehrlich && 'verbose' || 'standard' }}
