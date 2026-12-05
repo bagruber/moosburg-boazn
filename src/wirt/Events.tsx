@@ -16,7 +16,7 @@ import { ARTISTS, BAR, BARS, EVENT_KIND, type BarEvent, type BarId, type EventKi
 import { useNav } from "@/lib/nav";
 import { useApp } from "@/lib/store";
 import { dateLong, dateShort, dayShort, hhmm, monthName, nightOf, weekday } from "@/lib/zeit";
-import { BarMark, Button, Row, SectionHead, Sticker, Toggle, cx } from "@/ui/kit";
+import { BarMark, Button, Row, SectionHead, Sticker, Toggle, cx, theBar } from "@/ui/kit";
 import { BarDot, Chip, Field, Note, WirtScreen, addDays, inputCls, isoLocal, nthWeekday, sameDay, useSnack, weekdaysOf } from "./parts";
 
 const monthKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}`;
@@ -418,7 +418,7 @@ export function EventNeu() {
                   </>
                 ) : (
                   <>
-                    Am {dateLong(new Date(e.starts))} hat {e.bars.map((b) => (b === "krug" ? "der Krug" : `die ${BAR[b].name}`)).join(" und ")} schon{" "}
+                    Am {dateLong(new Date(e.starts))} hat {e.bars.map(theBar).join(" und ")} schon{" "}
                     <b>{e.title}</b> ({hhmm(new Date(e.starts))}).
                   </>
                 )}
@@ -495,9 +495,9 @@ export function EventNeu() {
 
 /** Entwürfe: sehen nur Wirte, gestrichelt im Kalender. */
 const DRAFTS: { bar: BarId; date: string; title: string }[] = [
-  { bar: "amsel", date: "2026-12-16", title: "Gin-Abend mit Brennerei (Entwurf)" },
-  { bar: "krug", date: "2026-12-22", title: "Weißwurst-Frühschoppen (Entwurf)" },
-  { bar: "keller", date: "2026-12-26", title: "Jukebox-Abend (Entwurf)" },
+  { bar: "hirsch", date: "2026-12-16", title: "Jam-Session (Entwurf)" },
+  { bar: "corner", date: "2026-12-22", title: "Gin-Abend mit Brennerei (Entwurf)" },
+  { bar: "larifari", date: "2026-12-26", title: "Jukebox-Abend (Entwurf)" },
 ];
 
 export function Kalender() {
@@ -566,7 +566,7 @@ export function Kalender() {
           </span>
         ))}
         <span className="inline-flex items-center gap-1.5 text-[0.75rem] text-fg-2">
-          <BarDot id="amsel" dashed /> Entwurf
+          <BarDot id="hirsch" dashed /> Entwurf
         </span>
         <span className="inline-flex items-center gap-1.5 text-[0.75rem] text-fg-2">
           <span className="h-[3px] w-4 rounded-full bg-on-band-2" /> gemeinsam

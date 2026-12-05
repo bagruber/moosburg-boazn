@@ -3,7 +3,7 @@ import { useState } from "react";
 import { BAR, BARS, LEVELS, PERKS, type BarId } from "@/data/demo";
 import { sortByClosing, useApp, useBarNow } from "@/lib/store";
 import { useNav } from "@/lib/nav";
-import { dayLong, dayShort, hhmm, nightOf, openState, parse, weekday } from "@/lib/zeit";
+import { dayLong, dayRanges, hhmm, nightOf, openState, parse, weekday } from "@/lib/zeit";
 import { BarMark, Button, Row, Screen, SectionHead, cx, useBarColor } from "@/ui/kit";
 import { DealCard, EventRow, FeatureList, Flags, Foot, useStatusText } from "./parts";
 
@@ -83,29 +83,32 @@ export function Plan() {
     <Screen title="Alle Bars" back tabs="gast" active="mehr">
       <Tabs value="plan" />
       <div className="relative mx-5 mt-4 aspect-[4/5] overflow-hidden rounded-xl border border-line bg-surface">
+        {/* Straßenzüge nach OpenStreetMap, begradigt und gestreckt: Die Bars
+            liegen in Wirklichkeit auf 300 Metern. */}
         <svg viewBox="0 0 100 125" className="absolute inset-0 h-full w-full" aria-hidden>
-          <path d="M-5 18 C 20 10, 40 4, 62 2 S 98 -2, 110 -4 L110 8 C 90 10, 70 14, 52 16 S 14 24, -5 30 Z" fill="var(--surface-2)" />
-          <text x="78" y="9" fill="var(--fg-3)" style={{ fontSize: 3.6, fontStyle: "italic", fontFamily: "var(--font-display)" }}>
-            Isar
+          <path d="M92 -2 C 90 30, 88 60, 86 88 S 72 114, 62 128" stroke="var(--surface-2)" strokeWidth="3.5" fill="none" />
+          <text x="95.5" y="18" transform="rotate(90 95.5 18)" fill="var(--fg-3)" style={{ fontSize: 3.4, fontStyle: "italic", fontFamily: "var(--font-display)" }}>
+            Mühlbach
           </text>
-          <path d="M-5 108 C 20 98, 30 100, 48 96 S 80 104, 110 96" stroke="var(--surface-2)" strokeWidth="5" fill="none" />
-          <text x="6" y="118" fill="var(--fg-3)" style={{ fontSize: 3.6, fontStyle: "italic", fontFamily: "var(--font-display)" }}>
-            Amper
-          </text>
-          <g stroke="var(--line)" strokeWidth="1.1" fill="none" strokeLinecap="round">
-            <path d="M8 38 L46 57 L92 36" />
-            <path d="M46 57 L46 100" />
-            <path d="M28 36 L46 57" />
-            <path d="M46 57 L70 80 L94 82" />
-            <path d="M46 57 L18 88" />
-            <path d="M70 80 L80 108" />
+          <g stroke="var(--line)" strokeWidth="1.1" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M24 30 L56 27" />
+            <path d="M24 58 L58 90" />
+            <path d="M56 27 L58 52 L60 76 L58 90" />
+            <path d="M58 90 L66 128" />
+            <path d="M56 27 L54 -2" />
+            <path d="M12 58 L2 46" />
           </g>
-          <rect x="38" y="50" width="16" height="14" rx="1.5" fill="none" stroke="var(--fg-3)" strokeWidth="0.6" strokeDasharray="1.2 1.2" />
-          <text x="46" y="69.5" textAnchor="middle" fill="var(--fg-3)" style={{ fontSize: 3, fontFamily: "var(--font-sans)" }}>
+          <rect x="12" y="14" width="12" height="46" rx="1.5" fill="none" stroke="var(--fg-3)" strokeWidth="0.6" strokeDasharray="1.2 1.2" />
+          <text x="18" y="65.5" textAnchor="middle" fill="var(--fg-3)" style={{ fontSize: 3, fontFamily: "var(--font-sans)" }}>
             Stadtplatz
           </text>
-          <g fill="var(--fg-3)" style={{ fontSize: 2.8, fontFamily: "var(--font-sans)" }}>
-            <text x="86" y="31">Bahnhof</text>
+          <g fill="var(--fg-3)" style={{ fontSize: 2.4, fontFamily: "var(--font-sans)" }}>
+            <text x="44" y="26.4" transform="rotate(-5.4 44 26.4)">Herrnstraße</text>
+            <text x="30.5" y="62.3" transform="rotate(43.3 30.5 62.3)">Weingraben</text>
+            <text x="54.6" y="39" transform="rotate(85 54.6 39)">Auf dem Gries</text>
+            <text x="60.2" y="109.5" transform="rotate(78 60.2 109.5)">Landshuter Str.</text>
+            <text x="1" y="40">zum</text>
+            <text x="1" y="43">Bahnhof</text>
           </g>
         </svg>
         {BARS.map((b) => {
@@ -151,7 +154,7 @@ export function BarDetail({ id }: { id: BarId }) {
   const c = useBarColor(id);
   const { state, kitchen } = useBarNow(id);
   const st = useStatusText(id);
-  const [fav, setFav] = useState(id === "laterne");
+  const [fav, setFav] = useState(id === "hirsch");
   const today = weekday(nightOf(app.now));
   const evs = app.events.filter((e) => e.bars.includes(id) && parse(e.starts) > new Date(app.now.getTime() - 4 * 3600_000)).slice(0, 4);
   const deals = app.deals.filter((d) => d.bar === id && (app.adult || !d.alcoholic));
@@ -219,32 +222,40 @@ export function BarDetail({ id }: { id: BarId }) {
         {bar.description}
       </p>
 
-      <SectionHead>Zeiten</SectionHead>
-      <table className="nums mx-5 w-[calc(100%-2.5rem)] text-[0.9375rem]">
-        <tbody>
-          {[1, 2, 3, 4, 5, 6, 7].map((d) => {
-            const h = bar.hours.find((x) => x.day === d);
-            const on = d === today;
-            return (
-              <tr key={d} className={cx(on ? "text-fg" : "text-fg-2")}>
-                <th scope="row" className={cx("py-1.5 text-left font-semibold", on && "text-lit-fg")}>
-                  {dayLong(d)}
-                  {d === bar.quietDay && <span className="ml-2 text-[0.75rem] font-semibold text-fg-3">ruhiger Tag, +5 Punkte</span>}
-                </th>
-                <td className={cx("py-1.5 text-right", on && "font-semibold")}>{h ? `${h.opens}–${h.closes}` : "zu"}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      {!bar.paused && (
+        <>
+          <SectionHead>Zeiten</SectionHead>
+          <table className="nums mx-5 w-[calc(100%-2.5rem)] text-[0.9375rem]">
+            <tbody>
+              {[1, 2, 3, 4, 5, 6, 7].map((d) => {
+                const h = bar.hours.find((x) => x.day === d);
+                const on = d === today;
+                return (
+                  <tr key={d} className={cx(on ? "text-fg" : "text-fg-2")}>
+                    <th scope="row" className={cx("py-1.5 text-left font-semibold", on && "text-lit-fg")}>
+                      {dayLong(d)}
+                      {d === bar.quietDay && <span className="ml-2 text-[0.75rem] font-semibold text-fg-3">ruhiger Tag, +5 Punkte</span>}
+                    </th>
+                    <td className={cx("py-1.5 text-right", on && "font-semibold")}>{h ? `${h.opens}–${h.closes}` : "zu"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </>
+      )}
       {bar.kitchen && (
         <p className="nums px-5 pt-2 text-[0.875rem] text-fg-3">
-          Küche {bar.kitchen[0].opens}–{bar.kitchen[0].closes}, {bar.kitchen.map((k) => dayShort(k.day)).join(", ")}
+          Küche {bar.kitchen[0].opens}–{bar.kitchen[0].closes}, {dayRanges(bar.kitchen.map((k) => k.day))}
         </p>
       )}
 
-      <SectionHead>Ausstattung</SectionHead>
-      <FeatureList id={id} />
+      {bar.features.length > 0 && (
+        <>
+          <SectionHead>Ausstattung</SectionHead>
+          <FeatureList id={id} />
+        </>
+      )}
 
       {evs.length > 0 && (
         <>

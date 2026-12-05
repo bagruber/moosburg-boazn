@@ -162,4 +162,4 @@ export const hour = (hhmm: string) => {
   return m === "00" ? String(Number(h)) : `${Number(h)}:${m}`;
 };
 
-export const ALL: BarId[] = ["amsel", "krug", "keller", "laterne", "eule"];
+export const ALL: BarId[] = ["hirsch", "larifari", "corner", "mog", "moosi"];

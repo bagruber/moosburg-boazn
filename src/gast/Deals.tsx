@@ -7,7 +7,7 @@ import { DealCard, Foot, dealNow } from "./parts";
 
 export function Deals() {
   const app = useApp();
-  const [alarm, setAlarm] = useState<BarId[]>(["laterne"]);
+  const [alarm, setAlarm] = useState<BarId[]>(["hirsch"]);
   const [onlyRest, setOnlyRest] = useState(true);
   const visible = app.deals.filter((d) => app.adult || !d.alcoholic);
   const hidden = app.deals.length - visible.length;

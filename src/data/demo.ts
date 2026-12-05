@@ -1,9 +1,12 @@
-// Platzhalter-Daten für den Prototyp. Alle Namen, Zeiten, Events und Deals
-// sind erfunden und werden ersetzt, sobald die echten Daten der fünf Bars da
-// sind. Wer tauscht, tauscht nur diese Datei.
+// Daten für den Prototyp. Echt (von Benedict, 4. Dezember 2026): Namen,
+// Adressen, Öffnungszeiten, Küche und Happy Hour im Corner House, MOOSI
+// vorübergehend geschlossen. Erfunden und mit den Bars abzugleichen:
+// Beschreibung, Ausstattung, Luisa, ruhiger Tag, Vorteile, Events, alle
+// übrigen Deals, Fundsachen, Kennzahlen. Lage auf dem Plan und Fußwege aus
+// OpenStreetMap.
 
-export type BarId = "amsel" | "krug" | "keller" | "laterne" | "eule";
-export type BarIcon = "bird" | "stein" | "target" | "lamp" | "moon";
+export type BarId = "hirsch" | "larifari" | "corner" | "mog" | "moosi";
+export type BarIcon = "notes" | "confetti" | "house" | "smoke" | "sprout";
 
 /** Wochentag 1 = Montag … 7 = Sonntag. Schließzeit kleiner als Öffnung heißt: nach Mitternacht. */
 export interface Hours {
@@ -28,6 +31,8 @@ export type Feature =
 export interface Bar {
   id: BarId;
   name: string;
+  /** Für Sätze: „der Jazz Club Hirsch hat offen“, „im LariFari“. */
+  article: "der" | "die" | "das";
   kind: string;
   line: string;
   description: string;
@@ -40,6 +45,8 @@ export interface Bar {
   features: Feature[];
   quietDay?: number;
   luisa: boolean;
+  /** Vorübergehend geschlossen: kein Status, keine Events, der Platz im Pass bleibt. */
+  paused?: boolean;
   /** Lage auf dem schematischen Plan, 0–100. */
   plan: { x: number; y: number };
   owner: string;
@@ -50,94 +57,99 @@ const week = (days: number[], opens: string, closes: string): Hours[] =>
 
 export const BARS: Bar[] = [
   {
-    id: "amsel",
-    name: "Amsel",
-    kind: "Cocktailbar",
-    line: "Klein, leise, gute Gläser",
-    description:
-      "Zwölf Plätze an der Theke, vier Tische am Fenster. Eigene Sirupe, eine Karte mit alkoholfreien Drinks, die nicht nach Verlegenheit schmecken.",
-    address: "Stadtplatz",
-    walk: "1 Min. vom Stadtplatz",
-    color: { night: "#63b5a8", day: "#1f6b60" },
-    icon: "bird",
-    hours: [...week([3, 4], "19:00", "01:00"), ...week([5, 6], "19:00", "02:00")],
-    features: ["karte", "barrierefrei", "hunde"],
-    quietDay: 3,
-    luisa: true,
-    plan: { x: 46, y: 46 },
-    owner: "Platzhalter",
-  },
-  {
-    id: "krug",
-    name: "Zum Krug",
-    kind: "Wirtshaus",
-    line: "Schafkopf, Brotzeit, Bundesliga",
-    description:
-      "Holzvertäfelt seit Generationen. Stammtisch am Fenster, am Dienstag wird Schafkopf gespielt, am Samstag läuft der FC Bayern.",
-    address: "Herrnstraße",
+    id: "hirsch",
+    name: "Jazz Club Hirsch",
+    article: "der",
+    kind: "Jazzclub",
+    line: "Jeden Abend, donnerstags bis samstags bis drei",
+    description: "Text folgt. Hier beschreibt sich die Bar selbst, in zwei, drei Sätzen.",
+    address: "Auf dem Gries 8",
     walk: "3 Min. vom Stadtplatz",
-    color: { night: "#d8a35a", day: "#7f5317" },
-    icon: "stein",
-    hours: [...week([2, 3, 4, 7], "17:00", "00:00"), ...week([5, 6], "17:00", "01:00")],
-    kitchen: week([2, 3, 4, 5, 6, 7], "17:30", "22:00"),
-    features: ["karte", "essen", "sport", "nebenraum", "barrierefrei"],
-    quietDay: 7,
-    luisa: false,
-    plan: { x: 30, y: 30 },
-    owner: "Platzhalter",
-  },
-  {
-    id: "keller",
-    name: "Kellerstüberl",
-    kind: "Kneipe",
-    line: "Dart, Raucherraum, nur Bares",
-    description:
-      "Zwölf Stufen runter, dann Holz, Dartscheibe und eine Jukebox. Kein Kartenleser, kein WLAN, kein Empfang. Das ist Absicht.",
-    address: "Leinbergerstraße",
-    walk: "4 Min. vom Stadtplatz",
-    color: { night: "#df7f5f", day: "#973b22" },
-    icon: "target",
-    hours: [...week([4], "20:00", "01:00"), ...week([5, 6], "20:00", "03:00")],
-    features: ["bargeld", "raucher", "dart", "kicker"],
-    quietDay: 4,
-    luisa: false,
-    plan: { x: 66, y: 64 },
-    owner: "Platzhalter",
-  },
-  {
-    id: "laterne",
-    name: "Laterne",
-    kind: "Musikbar",
-    line: "Live, DJ, Quiz am Mittwoch",
-    description:
-      "Kleine Bühne in der Ecke, große Anlage. Mittwochs Quiz, freitags meistens live, samstags ein DJ. Wenn es voll wird, wird es eng.",
-    address: "Bahnhofstraße",
-    walk: "6 Min. vom Stadtplatz",
     color: { night: "#ad90da", day: "#5a3f8c" },
-    icon: "lamp",
-    hours: [...week([3, 4], "20:00", "01:00"), ...week([5, 6], "20:00", "02:00")],
+    icon: "notes",
+    hours: [...week([1, 2, 3, 7], "18:00", "01:00"), ...week([4, 5, 6], "18:00", "03:00")],
     features: ["karte", "billard", "raucher"],
+    quietDay: 1,
+    luisa: true,
+    plan: { x: 72, y: 44 },
+    owner: "Platzhalter",
+  },
+  {
+    id: "larifari",
+    name: "LariFari",
+    article: "das",
+    kind: "Bar",
+    line: "Mittwoch bis Samstag, samstags bis fünf",
+    description: "Text folgt. Hier beschreibt sich die Bar selbst, in zwei, drei Sätzen.",
+    address: "Auf dem Gries 4",
+    walk: "3 Min. vom Stadtplatz",
+    color: { night: "#df7f5f", day: "#973b22" },
+    icon: "confetti",
+    hours: [
+      ...week([3], "18:00", "01:00"),
+      ...week([4], "18:00", "03:00"),
+      ...week([5], "20:00", "03:00"),
+      ...week([6], "20:00", "05:00"),
+    ],
+    features: ["bargeld", "raucher", "dart", "kicker"],
     quietDay: 3,
     luisa: true,
-    plan: { x: 78, y: 26 },
+    plan: { x: 70, y: 24 },
     owner: "Platzhalter",
   },
   {
-    id: "eule",
-    name: "Nachteule",
-    kind: "Spätbar",
-    line: "Wenn sonst alles zu hat",
-    description:
-      "Macht auf, wenn die anderen ans Zusperren denken. Ab Mitternacht gibt es Suppe aus dem großen Topf.",
-    address: "Münchener Straße",
+    id: "corner",
+    name: "Corner House",
+    article: "das",
+    kind: "Bar mit Küche",
+    line: "Küche bis halb zehn, Happy Hour",
+    description: "Text folgt. Hier beschreibt sich die Bar selbst, in zwei, drei Sätzen.",
+    address: "Landshuter Straße 5",
     walk: "5 Min. vom Stadtplatz",
+    color: { night: "#d8a35a", day: "#7f5317" },
+    icon: "house",
+    hours: [...week([2, 3, 4, 7], "17:30", "23:00"), ...week([5, 6], "17:30", "00:00")],
+    kitchen: week([2, 3, 4, 5, 6, 7], "17:30", "21:30"),
+    features: ["karte", "essen", "sport", "nebenraum", "barrierefrei"],
+    quietDay: 2,
+    luisa: false,
+    plan: { x: 74, y: 80 },
+    owner: "Platzhalter",
+  },
+  {
+    id: "mog",
+    name: "MOG’ 68",
+    article: "das",
+    kind: "Shisha-Bar",
+    line: "Ab fünf, montags zu",
+    description: "Text folgt. Hier beschreibt sich die Bar selbst, in zwei, drei Sätzen.",
+    address: "Herrnstraße 18",
+    walk: "2 Min. vom Stadtplatz",
     color: { night: "#84a7e3", day: "#2d4f8e" },
-    icon: "moon",
-    hours: [...week([4], "21:00", "02:00"), ...week([5, 6], "22:00", "04:00")],
-    features: ["karte", "essen", "kicker"],
-    quietDay: 4,
-    luisa: true,
-    plan: { x: 22, y: 70 },
+    icon: "smoke",
+    hours: [...week([2, 3, 4, 5, 6], "17:00", "01:00"), ...week([7], "17:00", "00:00")],
+    features: ["karte", "sport", "barrierefrei"],
+    quietDay: 2,
+    luisa: false,
+    plan: { x: 38, y: 23 },
+    owner: "Platzhalter",
+  },
+  {
+    id: "moosi",
+    name: "MOOSI",
+    article: "das",
+    kind: "Bar",
+    line: "Gerade Pause",
+    description: "Sobald wieder offen ist, steht es hier und auf der Startseite.",
+    address: "Auf dem Gries 23",
+    walk: "4 Min. vom Stadtplatz",
+    color: { night: "#63b5a8", day: "#1f6b60" },
+    icon: "sprout",
+    hours: [],
+    features: [],
+    luisa: false,
+    paused: true,
+    plan: { x: 70, y: 62 },
     owner: "Platzhalter",
   },
 ];
@@ -163,8 +175,8 @@ export interface Override {
 }
 
 export const OVERRIDES: Override[] = [
-  { bar: "laterne", date: "2026-12-04", kind: "custom", opens: "20:00", closes: "03:00", note: "Heute länger: Isarblech spielt zwei Sets" },
-  { bar: "amsel", date: "2026-12-10", kind: "closed", note: "Betriebsausflug" },
+  { bar: "hirsch", date: "2026-12-04", kind: "custom", opens: "18:00", closes: "04:00", note: "Heute länger: Isarblech spielt zwei Sets" },
+  { bar: "mog", date: "2026-12-10", kind: "closed", note: "Geschlossene Gesellschaft" },
 ];
 
 export type EventKind = "live" | "dj" | "quiz" | "sport" | "schafkopf" | "turnier" | "karaoke" | "fest";
@@ -197,7 +209,7 @@ export const EVENT_KIND: Record<EventKind, string> = {
 export const EVENTS: BarEvent[] = [
   {
     id: "isarblech",
-    bars: ["laterne"],
+    bars: ["hirsch"],
     kind: "live",
     title: "Isarblech",
     starts: "2026-12-04T21:00",
@@ -207,7 +219,7 @@ export const EVENTS: BarEvent[] = [
   },
   {
     id: "platten",
-    bars: ["amsel"],
+    bars: ["corner"],
     kind: "dj",
     title: "Plattenabend: Soul & Funk",
     starts: "2026-12-04T20:00",
@@ -216,7 +228,7 @@ export const EVENTS: BarEvent[] = [
   },
   {
     id: "bayern",
-    bars: ["krug", "keller"],
+    bars: ["corner", "mog"],
     kind: "sport",
     title: "Bundesliga: FC Bayern",
     starts: "2026-12-05T18:30",
@@ -225,16 +237,16 @@ export const EVENTS: BarEvent[] = [
   },
   {
     id: "dart",
-    bars: ["keller"],
+    bars: ["larifari"],
     kind: "turnier",
     title: "Dart-Turnier 501",
-    starts: "2026-12-05T20:00",
-    text: "Doppel-K.o., Anmeldung bis 19:45 an der Theke. Startgeld geht in die Kasse fürs Kneipenfest.",
+    starts: "2026-12-05T20:30",
+    text: "Doppel-K.o., Anmeldung bis 20:15 an der Theke. Startgeld geht in die Kasse fürs Kneipenfest.",
     interest: 22,
   },
   {
     id: "schafkopf",
-    bars: ["krug"],
+    bars: ["corner"],
     kind: "schafkopf",
     title: "Schafkopfrennen",
     starts: "2026-12-08T19:30",
@@ -243,16 +255,16 @@ export const EVENTS: BarEvent[] = [
   },
   {
     id: "quiz4",
-    bars: ["laterne"],
+    bars: ["hirsch"],
     kind: "quiz",
     title: "Quiz-Liga, Runde 4",
     starts: "2026-12-09T20:00",
-    text: "Teams bis sechs Leute. Die Punkte zählen für die Saisontabelle, die nächste Runde ist in der Amsel.",
+    text: "Teams bis sechs Leute. Die Punkte zählen für die Saisontabelle, die nächste ist im Corner House.",
     interest: 29,
   },
   {
     id: "karaoke",
-    bars: ["eule"],
+    bars: ["larifari"],
     kind: "karaoke",
     title: "Karaoke ohne Gnade",
     starts: "2026-12-10T22:00",
@@ -261,28 +273,28 @@ export const EVENTS: BarEvent[] = [
   },
   {
     id: "kneipennacht",
-    bars: ["amsel", "krug", "keller", "laterne", "eule"],
+    bars: ["hirsch", "larifari", "corner", "mog"],
     joint: true,
     kind: "fest",
     title: "Kneipennacht im Advent",
     starts: "2026-12-12T19:00",
     ends: "2026-12-13T03:00",
-    text: "Ein Bändchen für alle fünf, in jeder Bar ein eigener Act. Dazu die Rallye: fünf Aufgaben, keine davon mit Trinken.",
+    text: "Ein Bändchen für alle vier, in jeder Bar ein eigener Act. Dazu die Rallye: vier Aufgaben, keine davon mit Trinken.",
     interest: 146,
   },
   {
     id: "mira",
-    bars: ["eule"],
+    bars: ["larifari"],
     kind: "dj",
     title: "Nachtschicht: DJ Mira",
     starts: "2026-12-18T23:00",
-    text: "House und Disco bis zur Sperrstunde.",
+    text: "House und Disco bis zum Schluss.",
     adult: true,
     interest: 33,
   },
   {
     id: "stubnmusi",
-    bars: ["laterne"],
+    bars: ["hirsch"],
     kind: "live",
     title: "Stubnmusi zum Advent",
     starts: "2026-12-19T20:00",
@@ -291,7 +303,7 @@ export const EVENTS: BarEvent[] = [
   },
   {
     id: "silvester",
-    bars: ["amsel", "krug", "keller", "laterne", "eule"],
+    bars: ["hirsch", "larifari", "corner", "mog"],
     joint: true,
     kind: "fest",
     title: "Silvester in der Altstadt",
@@ -302,11 +314,11 @@ export const EVENTS: BarEvent[] = [
   },
   {
     id: "quiz5",
-    bars: ["amsel"],
+    bars: ["corner"],
     kind: "quiz",
     title: "Quiz-Liga, Runde 5",
     starts: "2027-01-13T20:00",
-    text: "Auswärtsspiel in der Amsel.",
+    text: "Auswärtsspiel im Corner House.",
     interest: 12,
   },
 ];
@@ -320,9 +332,10 @@ export interface Deal {
   title: string;
   text: string;
   alcoholic: boolean;
-  /** Restposten: bis wann (ISO). Happy Hour: täglich von–bis. */
+  /** Restposten: bis wann (ISO). */
   until?: string;
-  window?: { days: number[]; from: string; to: string };
+  /** Happy Hour: Zeitfenster, je Wochentag verschieden möglich (Corner House: freitags und samstags eine Stunde später). */
+  windows?: { days: number[]; from: string; to: string }[];
   quantity?: number;
 }
 
@@ -334,53 +347,47 @@ export const DEAL_TYPE: Record<DealType, string> = {
 
 export const DEALS: Deal[] = [
   {
+    id: "happy-corner",
+    bar: "corner",
+    type: "happy_hour",
+    title: "Eine Stunde, jeden Abend",
+    text: "Welche Drinks dazugehören, sagt die Theke.",
+    alcoholic: true,
+    windows: [
+      { days: [2, 3, 4, 7], from: "21:00", to: "22:00" },
+      { days: [5, 6], from: "22:00", to: "23:00" },
+    ],
+  },
+  {
     id: "fass",
-    bar: "keller",
+    bar: "larifari",
     type: "restposten",
     title: "Angebrochenes Fass Weißbier",
     text: "Die Halbe einen Euro günstiger, bis das Fass leer ist.",
     alcoholic: true,
-    until: "2026-12-06T23:59",
+    until: "2026-12-05T23:59",
   },
   {
-    id: "dampfnudeln",
-    bar: "krug",
+    id: "tagesgericht",
+    bar: "corner",
     type: "restposten",
-    title: "Dampfnudeln vom Mittag",
-    text: "Mit Vanillesoße, solange da.",
+    title: "Tagesgericht, letzte Portionen",
+    text: "Solange da, längstens bis die Küche zumacht.",
     alcoholic: false,
-    until: "2026-12-04T22:00",
+    until: "2026-12-04T21:30",
     quantity: 5,
   },
   {
-    id: "suppe",
-    bar: "eule",
-    type: "happy_hour",
-    title: "Mitternachtssuppe",
-    text: "Gulaschsuppe aus dem großen Topf, ab Mitternacht.",
-    alcoholic: false,
-    window: { days: [4, 5, 6], from: "00:00", to: "03:00" },
-  },
-  {
-    id: "spritz",
-    bar: "laterne",
-    type: "happy_hour",
-    title: "Hausspritz zur ersten Stunde",
-    text: "Von acht bis neun zum halben Preis.",
-    alcoholic: true,
-    window: { days: [3, 4, 5, 6], from: "20:00", to: "21:00" },
-  },
-  {
     id: "fahrer",
-    bar: "amsel",
+    bar: "mog",
     type: "standing",
     title: "Wer fährt, trinkt umsonst",
-    text: "Ein alkoholfreier Cocktail aufs Haus für die Person am Steuer. Autoschlüssel zeigen genügt.",
+    text: "Ein alkoholfreier Drink aufs Haus für die Person am Steuer. Autoschlüssel zeigen genügt.",
     alcoholic: false,
   },
   {
     id: "brotzeit",
-    bar: "krug",
+    bar: "corner",
     type: "standing",
     title: "Schafkopf-Brotzeit",
     text: "Dienstags zum Kartenspiel: Brotzeitbrettl für den Tisch.",
@@ -406,16 +413,14 @@ export const POINTS = {
 /** Jede Bar legt selbst fest, was ein Level bei ihr bringt. Sie trägt die
  *  Kosten selbst, es gibt keine gemeinsame Kasse und keine Preisabsprache. */
 export const PERKS: { bar: BarId; level: number; text: string }[] = [
-  { bar: "amsel", level: 2, text: "Thekenplatz reservieren" },
-  { bar: "amsel", level: 3, text: "Einmal im Monat ein alkoholfreier Signature-Drink" },
-  { bar: "krug", level: 3, text: "Stammtisch für deine Runde reservieren" },
-  { bar: "krug", level: 4, text: "Dein Name auf der Stammtisch-Tafel" },
-  { bar: "keller", level: 2, text: "Dartscheibe vorab buchen" },
-  { bar: "keller", level: 3, text: "Ein Lied auf der Jukebox, das sonst keiner drücken darf" },
-  { bar: "laterne", level: 2, text: "Wunschlied beim DJ" },
-  { bar: "laterne", level: 3, text: "Konzert-Vorverkauf 48 Stunden früher" },
-  { bar: "eule", level: 2, text: "Silvester-Vorverkauf einen Tag früher" },
-  { bar: "eule", level: 3, text: "Einmal im Monat Suppe aufs Haus" },
+  { bar: "hirsch", level: 2, text: "Tisch an der Bühne reservieren" },
+  { bar: "hirsch", level: 3, text: "Konzert-Vorverkauf 48 Stunden früher" },
+  { bar: "larifari", level: 2, text: "Dartscheibe vorab buchen" },
+  { bar: "larifari", level: 3, text: "Silvester-Vorverkauf einen Tag früher" },
+  { bar: "corner", level: 3, text: "Stammtisch für deine Runde reservieren" },
+  { bar: "corner", level: 4, text: "Dein Name auf der Stammtisch-Tafel" },
+  { bar: "mog", level: 2, text: "Tisch reservieren" },
+  { bar: "mog", level: 3, text: "Einmal im Monat ein alkoholfreier Signature-Drink" },
 ];
 
 export const BADGES = [
@@ -431,7 +436,7 @@ export const BADGES = [
 export const GUEST = {
   name: "Vroni",
   points: 128,
-  stamps: ["amsel", "krug", "laterne"] as BarId[],
+  stamps: ["hirsch", "corner", "mog"] as BarId[],
   monthsInRow: 4,
   visitsThisMonth: 6,
   since: "September 2026",
@@ -460,24 +465,24 @@ export const HOMEWARD = {
 };
 
 export const LOST = [
-  { id: "schal", bar: "keller" as BarId, what: "Schwarzer Wollschal", when: "Freitag", kept: "liegt hinter der Theke" },
-  { id: "schluessel", bar: "laterne" as BarId, what: "Schlüsselbund mit Flaschenöffner", when: "Samstag", kept: "liegt in der Kasse" },
-  { id: "brille", bar: "krug" as BarId, what: "Brille im roten Etui", when: "Dienstag", kept: "liegt beim Stammtisch" },
+  { id: "schal", bar: "larifari" as BarId, what: "Schwarzer Wollschal", when: "Freitag", kept: "liegt hinter der Theke" },
+  { id: "schluessel", bar: "hirsch" as BarId, what: "Schlüsselbund mit Flaschenöffner", when: "Samstag", kept: "liegt in der Kasse" },
+  { id: "brille", bar: "corner" as BarId, what: "Brille im roten Etui", when: "Dienstag", kept: "liegt beim Stammtisch" },
 ];
 
 export const ARTISTS = [
-  { name: "Isarblech", what: "Brass, 9 Leute", played: ["laterne"] as BarId[] },
-  { name: "DJ Mira", what: "House, Disco", played: ["eule", "laterne"] as BarId[] },
-  { name: "Die Hopfenbuam", what: "Coverband, laut", played: ["krug"] as BarId[] },
-  { name: "Stubnmusi Moosburg", what: "Volksmusik, leise", played: ["laterne", "krug"] as BarId[] },
+  { name: "Isarblech", what: "Brass, 9 Leute", played: ["hirsch"] as BarId[] },
+  { name: "DJ Mira", what: "House, Disco", played: ["larifari", "hirsch"] as BarId[] },
+  { name: "Die Hopfenbuam", what: "Coverband, laut", played: ["corner"] as BarId[] },
+  { name: "Stubnmusi Moosburg", what: "Volksmusik, leise", played: ["hirsch", "corner"] as BarId[] },
 ];
 
 /** Demo-Zeitpunkte. Jeder zeigt einen anderen Zustand der Stadt. */
 export const PRESETS = [
-  { id: "fr-frueh", label: "Fr 18:30", iso: "2026-12-04T18:30", hint: "Eine hat offen, vier öffnen noch" },
-  { id: "fr-abend", label: "Fr 22:40", iso: "2026-12-04T22:40", hint: "Alle offen, Küche im Krug zu" },
-  { id: "sa-nacht", label: "Sa 01:20", iso: "2026-12-05T01:20", hint: "Letzte Runde, Heimweg" },
-  { id: "di", label: "Di 20:15", iso: "2026-12-08T20:15", hint: "Ruhiger Tag, nur der Krug" },
+  { id: "fr-frueh", label: "Fr 18:30", iso: "2026-12-04T18:30", hint: "Drei offen, das LariFari öffnet noch" },
+  { id: "fr-abend", label: "Fr 22:40", iso: "2026-12-04T22:40", hint: "Vier offen, Happy Hour im Corner House" },
+  { id: "sa-nacht", label: "Sa 01:20", iso: "2026-12-05T01:20", hint: "Zwei offen, letzte Runde im LariFari, Heimweg" },
+  { id: "di", label: "Di 20:15", iso: "2026-12-08T20:15", hint: "Ruhiger Tag im Corner House und im MOG’ 68" },
 ] as const;
 
 export type PresetId = (typeof PRESETS)[number]["id"];
@@ -492,7 +497,7 @@ export type NameId = (typeof NAMES)[number]["id"];
 
 /** Kennzahlen für die Wirt-Ansicht (nur zusammengefasst, Platzhalter). */
 export const STATS = {
-  visitsByWeekday: [0, 0, 41, 37, 96, 118, 0],
+  visitsByWeekday: [22, 19, 41, 58, 96, 118, 30],
   newShare: 0.31,
   elsewhereShare: 0.46,
   month: "November",

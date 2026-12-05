@@ -3,7 +3,7 @@
 
 import { Stamp } from "@phosphor-icons/react";
 import { BAR, EVENTS, OVERRIDES, type BarId } from "@/data/demo";
-import { BarMark, FakeQR, Stripe, Wordmark } from "@/ui/kit";
+import { BarMark, FakeQR, Stripe, Wordmark, nBars } from "@/ui/kit";
 import { dateLong, dayShort, hhmm, weekday } from "@/lib/zeit";
 import { ALL, CREAM, GOLD_200, INK, RED_500, TIEFROT, Fine, Label, Sheet, StripeBit, day, hour, night, useName } from "./parts";
 
@@ -14,8 +14,8 @@ const opsz = (n: number) => ({ fontVariationSettings: `"opsz" ${n}` });
 export function A4Event() {
   const e = EVENTS.find((x) => x.id === "isarblech")!;
   const start = new Date(e.starts);
-  const bar = BAR.laterne;
-  const longer = OVERRIDES.find((o) => o.bar === "laterne" && o.date === "2026-12-04")?.closes;
+  const bar = BAR.hirsch;
+  const longer = OVERRIDES.find((o) => o.bar === "hirsch" && o.date === "2026-12-04")?.closes;
   const [weekdayName, date] = dateLong(start).split(", ");
   return (
     <Sheet w={794} h={1123} className="flex flex-col">
@@ -30,7 +30,7 @@ export function A4Event() {
           </span>
         </div>
 
-        <BarMark id="laterne" variant="stamp" size={214} rotate={-9} color={day("laterne")} className="absolute right-12 top-10" />
+        <BarMark id="hirsch" variant="stamp" size={214} rotate={-9} color={day("hirsch")} className="absolute right-12 top-10" />
 
         <div className="mt-[150px]">
           <p className="display text-[34px] font-medium leading-none text-fg-2" style={opsz(40)}>
@@ -44,7 +44,7 @@ export function A4Event() {
 
         <h1
           className="display mt-12 text-[158px] font-bold leading-[0.86] tracking-[-0.025em]"
-          style={{ ...opsz(60), color: day("laterne") }}
+          style={{ ...opsz(60), color: day("hirsch") }}
         >
           {e.title}
         </h1>
@@ -57,7 +57,7 @@ export function A4Event() {
         )}
       </div>
 
-      <div className="flex items-center gap-10 px-14 py-9" style={{ background: day("laterne"), color: CREAM }}>
+      <div className="flex items-center gap-10 px-14 py-9" style={{ background: day("hirsch"), color: CREAM }}>
         <div className="flex-1">
           <p className="display text-[32px] font-semibold leading-tight" style={opsz(36)}>
             Alle Termine der fünf Bars, und wer gerade offen hat
@@ -95,29 +95,28 @@ interface Entry {
 
 // Ergänzungen nur für dieses Blatt, ebenso erfunden wie die übrigen Daten.
 // Kurztexte fürs Blatt, wo der Event-Text für die App geschrieben ist.
-const KELLER_TEXT: Record<string, string> = {
-  bayern: "Auf der Leinwand im Nebenraum.",
-  dart: "Doppel-K.o., Anmeldung bis 19:45 an der Theke.",
+const BLATT_TEXT: Record<string, string> = {
+  dart: "Doppel-K.o., Anmeldung bis 20:15 an der Theke.",
 };
 
-const KELLER_EXTRA: Entry[] = [
+const BLATT_EXTRA: Entry[] = [
   { date: new Date("2026-12-10T20:00"), title: "Offener Dartabend", text: "Scheibe frei für alle, Pfeile liegen bereit." },
   { date: new Date("2026-12-17T20:30"), title: "Kickerturnier", text: "Zweierteams, ausgelost an der Theke." },
-  { date: new Date("2026-12-19T18:30"), title: "Bundesliga: FC Bayern", text: "Letztes Spiel vor der Winterpause." },
-  { date: new Date("2026-12-26T18:00"), title: "Stefanitag", text: "Wer Weihnachten überstanden hat, kommt runter." },
+  { date: new Date("2026-12-19T20:00"), title: "Offene Bühne", text: "Wer spielen will, trägt sich an der Theke ein." },
+  { date: new Date("2026-12-26T20:00"), title: "Stefanitag", text: "Wer Weihnachten überstanden hat, kommt vorbei." },
 ];
 
 export function A4Monat() {
-  const bar = BAR.keller;
-  const c = day("keller");
+  const bar = BAR.larifari;
+  const c = day("larifari");
   const entries: Entry[] = [
-    ...EVENTS.filter((e) => e.bars.includes("keller") && e.starts.startsWith("2026-12")).map((e) => ({
+    ...EVENTS.filter((e) => e.bars.includes("larifari") && e.starts.startsWith("2026-12")).map((e) => ({
       date: new Date(e.starts),
       title: e.title,
-      text: e.joint ? "Gemeinsam mit allen fünf Bars." : (KELLER_TEXT[e.id] ?? e.text),
+      text: e.joint ? `Gemeinsam, ${nBars(e.bars.length)}.` : (BLATT_TEXT[e.id] ?? e.text),
       joint: e.joint,
     })),
-    ...KELLER_EXTRA,
+    ...BLATT_EXTRA,
   ].sort((a, b) => a.date.getTime() - b.date.getTime());
 
   return (
@@ -130,16 +129,18 @@ export function A4Monat() {
         <p className="display mt-2 text-[36px] font-medium leading-none" style={{ ...opsz(48), color: c }}>
           Dezember
         </p>
-        <BarMark id="keller" variant="stamp" size={160} rotate={8} color={c} className="absolute right-14 top-7" />
+        <BarMark id="larifari" variant="stamp" size={160} rotate={8} color={c} className="absolute right-14 top-7" />
         <Label fg={INK} border={INK} size={20} rotate={-6} className="absolute right-[176px] top-[128px] bg-[#faf7f2]">
           Nur Bares
         </Label>
 
-        <dl className="nums mt-8 grid grid-cols-3 border-y border-line text-[17px]">
+        <dl className="nums mt-8 grid grid-cols-5 border-y border-line text-[17px]">
           {[
-            ["Donnerstag", "20 bis 1 Uhr"],
-            ["Freitag, Samstag", "20 bis 3 Uhr"],
-            ["Sonntag bis Mittwoch", "zu"],
+            ["Mittwoch", "18–1 Uhr"],
+            ["Donnerstag", "18–3 Uhr"],
+            ["Freitag", "20–3 Uhr"],
+            ["Samstag", "20–5 Uhr"],
+            ["So bis Di", "zu"],
           ].map(([d, t], i) => (
             <div key={d} className={i ? "border-l border-line py-3 pl-5" : "py-3"}>
               <dt className="text-fg-2">{d}</dt>
@@ -163,7 +164,7 @@ export function A4Monat() {
                 {e.title}
                 {e.joint && (
                   <Label bg={TIEFROT} fg={CREAM} size={13} rotate={-3}>
-                    alle fünf Bars
+                    gemeinsam
                   </Label>
                 )}
               </span>
@@ -184,8 +185,8 @@ export function A4Monat() {
           </div>
         </div>
         <div className="flex items-center gap-4">
-          <p className="max-w-[130px] text-right text-[14px] leading-snug text-fg-2">Was die anderen vier heute machen</p>
-          <FakeQR seed="keller-monat" size={118} />
+          <p className="max-w-[130px] text-right text-[14px] leading-snug text-fg-2">Was die anderen heute machen</p>
+          <FakeQR seed="larifari-monat" size={118} />
         </div>
       </div>
     </Sheet>
@@ -194,20 +195,21 @@ export function A4Monat() {
 
 /* ---------- Plakat Kneipennacht ---------- */
 
-const ACTS: Record<BarId, string> = {
-  amsel: "Plattenabend am Fenster",
-  krug: "Stubnmusi in der Gaststube",
-  keller: "Rallye-Station: Dart auf die Zwanzig",
-  laterne: "Isarblech, zweites Set um 23 Uhr",
-  eule: "DJ Mira bis zur Sperrstunde",
+const ACTS: Partial<Record<BarId, string>> = {
+  hirsch: "Isarblech, zweites Set um 23 Uhr",
+  larifari: "Rallye-Station: Dart auf die Zwanzig",
+  corner: "Stubnmusi in der Gaststube",
+  mog: "Plattenabend mit DJ Mira",
 };
+
+/** Wer bei der Kneipennacht mitmacht. Das MOOSI pausiert gerade. */
+const DABEI = EVENTS.find((x) => x.id === "kneipennacht")!.bars;
 
 const RALLYE = [
   "Eine Frage zur Hausgeschichte",
   "Ein Kickertor gegen die Bedienung",
   "Ein Lied auf der Jukebox erraten",
   "Ein Foto mit dem Stempel",
-  "Eine Unterschrift vom Wirt",
 ];
 
 function Wristband() {
@@ -221,7 +223,7 @@ function Wristband() {
         Kneipennacht · 12. Dezember
       </span>
       <span className="flex gap-1">
-        {ALL.map((id) => (
+        {DABEI.map((id) => (
           <span key={id} className="h-4 w-4 rounded-[2px]" style={{ background: day(id) }} />
         ))}
       </span>
@@ -253,12 +255,12 @@ export function A4Kneipennacht() {
           {dateLong(start).replace(",", "")} · ab {hour(hhmm(start))} Uhr
         </p>
         <p className="mt-1.5 text-[19px]" style={{ color: GOLD_200 }}>
-          Ein Bändchen für alle fünf, an jeder Theke.
+          Ein Bändchen für alle vier, an jeder Theke.
         </p>
       </div>
 
       <ul className="mt-7 px-14">
-        {ALL.map((id, i) => (
+        {DABEI.map((id, i) => (
           <li key={id} className="flex items-center gap-5 border-t py-[6px]" style={{ borderColor: "rgb(250 247 242 / 0.22)" }}>
             <BarMark id={id} variant="stamp" size={58} rotate={[-9, 7, -4, 10, -6][i]} color={night(id)} />
             <span className="display w-[200px] shrink-0 text-[27px] font-semibold" style={opsz(32)}>
@@ -289,7 +291,7 @@ export function A4Kneipennacht() {
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-[16px] font-semibold">Wer alle fünf schafft, bekommt den Pin.</p>
+        <p className="mt-3 text-[16px] font-semibold">Wer alle vier schafft, bekommt den Pin.</p>
       </div>
       <div className="flex w-[170px] shrink-0 flex-col justify-end">
         <FakeQR seed="kneipennacht" size={150} bg={CREAM} fg={TIEFROT} />

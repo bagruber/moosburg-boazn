@@ -80,7 +80,7 @@ export function DealNeu() {
       text: text.trim(),
       alcoholic,
       until: type === "restposten" ? isoLocal(untilDate(until)) : undefined,
-      window: type === "happy_hour" ? { days, from, to } : undefined,
+      windows: type === "happy_hour" ? [{ days, from, to }] : undefined,
       quantity: type === "restposten" && withQty ? qty : undefined,
     };
     addDeal(d);

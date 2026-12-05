@@ -103,12 +103,12 @@ function MaterialThumb({ item, box }: { item: MaterialItem; box: number }) {
 }
 
 const EVENING: { time: string; who: "Wirt" | "Gast"; text: string; route: string; initial: Initial }[] = [
-  { time: "18:30", who: "Wirt", text: "Im Krug sind Dampfnudeln übrig. Restposten in drei Taps, läuft mit der Küche ab.", route: "wirt/deal-neu", initial: { preset: "fr-frueh", myBar: "krug" } },
-  { time: "18:31", who: "Gast", text: "Steht sofort bei allen, die reinschauen. Noch hat nur der Krug offen.", route: "gast/heute/deckel", initial: { preset: "fr-frueh" } },
-  { time: "22:40", who: "Gast", text: "Beim Zahlen im Kellerstüberl den Code zeigen.", route: "gast/code/qr", initial: { preset: "fr-abend" } },
-  { time: "22:40", who: "Wirt", text: "Das Personal scannt. Kein Netz im Keller: Der Scan wartet und geht später raus.", route: "wirt/scan", initial: { preset: "fr-abend", myBar: "keller" } },
-  { time: "22:40", who: "Gast", text: "Gestempelt. Neue Bar, also 25 statt 10 Punkte.", route: "gast/gestempelt", initial: { preset: "fr-abend", lastStamp: { bar: "keller", at: 0, first: true } } },
-  { time: "01:15", who: "Wirt", text: "In der Amsel: „Letzte Runde“, ein Tap.", route: "wirt/theke", initial: { preset: "sa-nacht", myBar: "amsel" } },
+  { time: "18:30", who: "Wirt", text: "Im Corner House ist vom Tagesgericht etwas übrig. Restposten in drei Taps, läuft mit der Küche ab.", route: "wirt/deal-neu", initial: { preset: "fr-frueh", myBar: "corner" } },
+  { time: "18:31", who: "Gast", text: "Steht sofort bei allen, die reinschauen. Drei Bars haben schon offen.", route: "gast/heute/deckel", initial: { preset: "fr-frueh" } },
+  { time: "22:40", who: "Gast", text: "Beim Zahlen im LariFari den Code zeigen.", route: "gast/code/qr", initial: { preset: "fr-abend" } },
+  { time: "22:40", who: "Wirt", text: "Das Personal scannt. Kein Netz? Der Scan wartet und geht später raus.", route: "wirt/scan", initial: { preset: "fr-abend", myBar: "larifari" } },
+  { time: "22:40", who: "Gast", text: "Gestempelt. Neue Bar, also 25 statt 10 Punkte.", route: "gast/gestempelt", initial: { preset: "fr-abend", lastStamp: { bar: "larifari", at: 0, first: true } } },
+  { time: "01:15", who: "Wirt", text: "Im LariFari: „Letzte Runde“, ein Tap.", route: "wirt/theke", initial: { preset: "sa-nacht", myBar: "larifari" } },
   { time: "01:20", who: "Gast", text: "Sieht es auf der Nachtachse, dazu den Heimweg.", route: "gast/heute/achse", initial: { preset: "sa-nacht" } },
 ];
 
@@ -201,7 +201,8 @@ export function Board() {
               </p>
               <p className="mt-5 max-w-[62ch] text-[1rem] leading-relaxed text-[#cfc8bb]">
                 Maximalprototyp für die Gespräche mit den Wirten, zum Entschlacken gedacht. Jeder Screen hier ist echt gebaut und öffnet sich mit einem Tipp
-                klickbar. Alle Bars, Zeiten, Events und Deals sind Platzhalter, bis die echten Daten da sind.
+                klickbar. Echt sind die Bars, ihre Adressen und Öffnungszeiten, dazu Küche und Happy Hour im Corner House. Beschreibungen, Ausstattung, Events und
+                die übrigen Deals sind erfunden.
               </p>
             </div>
             <div className="rounded-xl border border-[#2a2825] bg-[#1a1918] p-6">
@@ -215,7 +216,7 @@ export function Board() {
             title="Zusammenspiel"
             lead={
               <>
-                Links die Theke der Laterne, rechts die Gast-App mit demselben Zustand. Ein Tipp auf „Letzte Runde“ oder „Heute länger“ links, und rechts
+                Links die Theke im Jazz Club Hirsch, rechts die Gast-App mit demselben Zustand. Ein Tipp auf „Letzte Runde“ oder „Heute länger“ links, und rechts
                 ändert sich der Deckel. So wenig muss ein Wirt tun, damit die Plattform stimmt.
               </>
             }
@@ -235,7 +236,7 @@ export function Board() {
                 <p className="mt-3 text-[0.9375rem] font-semibold">Gast: Heute</p>
               </div>
               <p className="max-w-[300px] text-[0.9375rem] leading-relaxed text-[#a39c90]">
-                Diese beiden Telefone sind bedienbar. Die Demo-Zeit oben stellt den Abend vor oder zurück; um 01:20 steht in der Amsel schon die letzte
+                Diese beiden Telefone sind bedienbar. Die Demo-Zeit oben stellt den Abend vor oder zurück; um 01:20 steht im LariFari schon die letzte
                 Runde.
               </p>
             </div>
@@ -407,7 +408,7 @@ export function Board() {
           </Section>
 
           <footer className="border-t border-[#2a2825] py-10 text-[0.8125rem] leading-relaxed text-[#a39c90]">
-            Prototyp, Stand 2. Dezember 2026. Platzhalter-Daten, kein Auftritt der Bars. Nicht indexiert.
+            Prototyp, Stand 4. Dezember 2026. Echte Bars und Zeiten, alles Weitere erfunden. Kein Auftritt der Bars, nicht indexiert.
           </footer>
         </div>
       </div>

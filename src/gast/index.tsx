@@ -19,7 +19,7 @@ export function GastApp({ path }: { path: string[] }) {
     case "plan":
       return <Plan />;
     case "bar":
-      return <BarDetail id={(param in BAR ? param : "laterne") as BarId} />;
+      return <BarDetail id={(param in BAR ? param : "hirsch") as BarId} />;
     case "events":
       return <Events />;
     case "event":
@@ -76,8 +76,9 @@ export const GAST_SCREENS: ScreenGroup[] = [
     items: [
       { route: "gast/bars", title: "Alle Bars", note: "Liste mit Status und aufgeklebten Signalen." },
       { route: "gast/plan", title: "Plan", note: "Schematische Altstadt ohne Ortung. „Route“ übergibt an die Karten-App." },
-      { route: "gast/bar/laterne", title: "Bar: Laterne", note: "Heute länger durch einen Override, Lieblingsbar mit Deal-Wecker, Stand im Pass, Vorteile der Bar." },
-      { route: "gast/bar/keller", title: "Bar: Kellerstüberl", note: "Die analoge Bar: nur Bargeld, kein Empfang. Noch kein Stempel." },
+      { route: "gast/bar/hirsch", title: "Bar: Jazz Club Hirsch", note: "Heute länger durch einen Override, Lieblingsbar mit Deal-Wecker, Stand im Pass, Vorteile der Bar." },
+      { route: "gast/bar/corner", title: "Bar: Corner House", note: "Küche und Happy Hour mit eigenen Zeiten je Wochentag." },
+      { route: "gast/bar/moosi", title: "Bar: MOOSI", note: "Vorübergehend geschlossen: kein Status, keine Events, der Platz im Pass bleibt." },
     ],
   },
   {

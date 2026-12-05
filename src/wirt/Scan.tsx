@@ -46,7 +46,7 @@ export function Scan() {
   const { myBar, stamp, points } = useApp();
   const [mode, setMode] = useState<"qr" | "nfc">("qr");
   const [result, setResult] = useState<Result>(null);
-  const offline = myBar === "keller";
+  const offline = myBar === "larifari";
 
   const simulate = () => {
     const r = stamp(myBar);

@@ -3,14 +3,14 @@
 // ohnehin einträgt: einmal eintragen, dreimal nutzen.
 
 import { ArrowLeft, Camera, Checks, LinkSimple, Microphone, Paperclip, Phone as PhoneIcon, ShareFat, VideoCamera } from "@phosphor-icons/react";
-import { BAR, DEALS, EVENTS, OVERRIDES, type BarEvent, type BarId } from "@/data/demo";
+import { BAR, BARS, DEALS, EVENTS, OVERRIDES, type BarEvent, type BarId } from "@/data/demo";
 import { BarMark, Stripe, Wordmark } from "@/ui/kit";
 import { dateLong, dayLong, hhmm, weekday } from "@/lib/zeit";
 import { ALL, CREAM, INK, RED_500, Fine, Label, Night, hour, night, useName } from "./parts";
 
 const opsz = (n: number) => ({ fontVariationSettings: `"opsz" ${n}` });
 const isarblech = () => EVENTS.find((x) => x.id === "isarblech")!;
-const longerLaterne = () => OVERRIDES.find((o) => o.bar === "laterne" && o.date === "2026-12-04")?.closes;
+const longerHirsch = () => OVERRIDES.find((o) => o.bar === "hirsch" && o.date === "2026-12-04")?.closes;
 
 function BarLine({ id, size = 40 }: { id: BarId; size?: number }) {
   return (
@@ -31,22 +31,22 @@ function BarLine({ id, size = 40 }: { id: BarId; size?: number }) {
 export function StoryEvent() {
   const e = isarblech();
   const start = new Date(e.starts);
-  const longer = longerLaterne();
+  const longer = longerHirsch();
   const [wd, date] = dateLong(start).split(", ");
   return (
     <Night w={540} h={960}>
       <Stripe />
       <div className="flex items-start justify-between px-10 pt-9">
-        <BarLine id="laterne" />
+        <BarLine id="hirsch" />
         <Wordmark size={20} className="mt-2" />
       </div>
 
       <BarMark
-        id="laterne"
+        id="hirsch"
         variant="stamp"
         size={300}
         rotate={-13}
-        color={night("laterne")}
+        color={night("hirsch")}
         className="absolute -right-[86px] top-[560px]"
       />
 
@@ -90,20 +90,20 @@ export function StoryEvent() {
 export function PostEvent() {
   const e = isarblech();
   const start = new Date(e.starts);
-  const longer = longerLaterne();
+  const longer = longerHirsch();
   return (
     <Night w={540} h={675}>
       <Stripe />
       <div className="flex items-start justify-between px-9 pt-8">
-        <BarLine id="laterne" size={36} />
+        <BarLine id="hirsch" size={36} />
         <Wordmark size={18} className="mt-2" />
       </div>
       <BarMark
-        id="laterne"
+        id="hirsch"
         variant="stamp"
         size={270}
         rotate={11}
-        color={night("laterne")}
+        color={night("hirsch")}
         className="absolute -right-16 top-[250px]"
       />
       <div className="relative px-9 pt-14">
@@ -138,6 +138,12 @@ export function PostEvent() {
 
 /* ---------- WhatsApp ---------- */
 
+/** „Jazz Club Hirsch, Corner House und MOG’ 68“ */
+function sundayOpen() {
+  const names = BARS.filter((b) => !b.paused && b.hours.some((h) => h.day === 7)).map((b) => b.name);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} und ${names.at(-1)}` : (names[0] ?? "keine");
+}
+
 /** Der Text, den die Wochenvorschau automatisch erzeugt. */
 export function weekendText(): string {
   const days: [string, BarEvent[]][] = [
@@ -152,7 +158,7 @@ export function weekendText(): string {
       lines.push(`· ${e.title}, ${where}, ${hhmm(new Date(e.starts)).replace(":00", "")} Uhr`);
     }
   }
-  lines.push("", "*So* Ruhiger Tag: Zum Krug hat offen, Bonuspunkte.", "", "Wer gerade offen hat: moosburg.eu/boazn");
+  lines.push("", `*So* Offen: ${sundayOpen()}.`, "", "Wer gerade offen hat: moosburg.eu/boazn");
   return lines.join("\n");
 }
 
@@ -183,13 +189,13 @@ function OgImage() {
   return (
     <div data-theme="tinte" className="relative aspect-[1.91/1] overflow-hidden bg-ground text-fg">
       <Stripe />
-      <BarMark id="laterne" variant="stamp" size={130} rotate={-12} color={night("laterne")} className="absolute -right-5 top-6" />
+      <BarMark id="hirsch" variant="stamp" size={130} rotate={-12} color={night("hirsch")} className="absolute -right-5 top-6" />
       <div className="relative px-4 pt-4">
         <p className="display text-[38px] font-bold leading-[0.9]" style={opsz(60)}>
           {e.title}
         </p>
         <p className="nums mt-2 text-[13px] font-semibold text-lit-fg">
-          Fr {start.getDate()}. Dezember · {hhmm(start)} · Laterne
+          Fr {start.getDate()}. Dezember · {hhmm(start)} · {BAR.hirsch.name}
         </p>
       </div>
       <div className="absolute bottom-3 left-4">
@@ -227,7 +233,7 @@ export function WhatsApp() {
           <div className="overflow-hidden rounded-md bg-[#cfe9c7]">
             <OgImage />
             <div className="px-2.5 py-2">
-              <p className="text-[14px] font-semibold leading-snug">Isarblech in der Laterne</p>
+              <p className="text-[14px] font-semibold leading-snug">Isarblech im Jazz Club Hirsch</p>
               <p className="text-[12.5px] leading-snug text-[#54656f]">Neun Leute, viel Blech, zwei Sets. Eintritt frei.</p>
               <p className="mt-0.5 text-[12px] text-[#667781]">moosburg.eu</p>
             </div>
@@ -281,6 +287,7 @@ function closesOn(id: BarId, date: string): string | null {
   const wd = weekday(new Date(`${date}T12:00`));
   const h = BAR[id].hours.find((x) => x.day === wd);
   const c = ov?.closes ?? h?.closes;
+  if (c === "00:00") return "24";
   return c ? c.replace(/^0/, "").replace(":00", "") : null;
 }
 
@@ -330,7 +337,7 @@ export function Wochenvorschau() {
             Sonntag
           </h2>
           <p className="mt-1 border-t border-line pt-[7px] text-[15px] text-fg-2">
-            Ruhiger Tag: Zum Krug hat offen, dort gibt's Bonuspunkte.
+            Offen: {sundayOpen()}.
           </p>
         </section>
       </div>
@@ -343,7 +350,7 @@ export function Wochenvorschau() {
               <BarMark id={id} size={26} color={night(id)} />
               <span className="text-[11.5px] leading-tight text-fg-2">{BAR[id].name}</span>
               <span className="text-[14px] font-semibold">
-                {closesOn(id, days[0].date) ?? "zu"} · {closesOn(id, days[1].date) ?? "zu"}
+                {BAR[id].paused ? "Pause" : `${closesOn(id, days[0].date) ?? "zu"} · ${closesOn(id, days[1].date) ?? "zu"}`}
               </span>
             </li>
           ))}
@@ -390,7 +397,7 @@ export function Restposten() {
     <Night w={540} h={960}>
       <Stripe />
       <div className="flex items-start justify-between px-10 pt-9">
-        <BarLine id="keller" />
+        <BarLine id="larifari" />
         <Label fg={CREAM} border={CREAM} size={16} rotate={4} className="mt-2">
           ab 18
         </Label>
@@ -406,7 +413,7 @@ export function Restposten() {
         <p className="nums mt-5 text-[24px] font-semibold text-lit-fg">bis {dateLong(until).replace(",", "")}</p>
       </div>
       <div className="absolute bottom-[110px] left-1/2 -translate-x-1/2">
-        <Barrel color={night("keller")} />
+        <Barrel color={night("larifari")} />
       </div>
       <div className="absolute inset-x-10 bottom-9 flex items-end justify-between">
         <Label fg={CREAM} border="var(--fg-3)" size={15} rotate={-2}>
@@ -425,7 +432,7 @@ export function Restposten() {
 
 // Das Jahr des Platzhalter-Gasts. Bewusst nichts über Getränke oder Mengen.
 const YEAR = {
-  bars: ["amsel", "krug", "laterne", "eule"] as BarId[],
+  bars: ["hirsch", "corner", "mog", "moosi"] as BarId[],
   events: 11,
   favDay: 3,
   months: 4,
@@ -464,7 +471,7 @@ export function Rueckblick() {
             />
           ))}
         </div>
-        <p className="mt-2 text-[15px] text-fg-3">Das Kellerstüberl fehlt noch.</p>
+        <p className="mt-2 text-[15px] text-fg-3">Das LariFari fehlt noch.</p>
       </div>
 
       <dl className="mx-10 mt-12 grid grid-cols-[0.8fr_1.35fr_1fr] border-y border-line">

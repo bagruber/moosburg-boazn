@@ -27,7 +27,7 @@ import { useNav } from "@/lib/nav";
 import { useApp } from "@/lib/store";
 import { MATERIAL } from "@/material";
 import { dateLong, hhmm, nightOf } from "@/lib/zeit";
-import { BarMark, Button, FakeQR, Row, SectionHead, cx } from "@/ui/kit";
+import { BarMark, Button, FakeQR, Row, SectionHead, cx, nBars } from "@/ui/kit";
 import { Chip, Note, WirtScreen, inputCls, useSnack } from "./parts";
 
 /* ---------- Team und Geräte ---------- */
@@ -264,7 +264,7 @@ export function Material() {
   const ev = own.find((e) => e.id === sel) ?? own[0];
   const snack = useSnack();
   const text = ev
-    ? `${dateLong(new Date(ev.starts))}, ${hhmm(new Date(ev.starts))} · ${ev.joint ? "alle fünf Bars" : BAR[myBar].name}\n${ev.title}\n${ev.text}\n\nWer hat noch offen: moosburg.eu/boazn`
+    ? `${dateLong(new Date(ev.starts))}, ${hhmm(new Date(ev.starts))} · ${ev.joint ? nBars(ev.bars.length) : BAR[myBar].name}\n${ev.title}\n${ev.text}\n\nWer hat noch offen: moosburg.eu/boazn`
     : "";
 
   return (

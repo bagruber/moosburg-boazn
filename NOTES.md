@@ -17,12 +17,21 @@ Entscheidungen und Stand. Das Briefing steht in `BRIEFING.md`, die Produktbeschr
 - **Sortierung „Jetzt offen“:** am längsten offen zuerst. Meine Setzung, nicht abgestimmt.
 - **Ende eines Abends:** 06:00 (Ende der Sperrzeit), nicht Mitternacht. 01:20 am Samstag gehört zum Freitag. Späteste Schließzeit 05:00 als Konfiguration (`CONFIG` in `demo.ts`).
 
+**4. Dezember 2026**
+
+- **Echte Bars:** Jazz Club Hirsch, LariFari, Corner House, MOG’ 68, MOOSI mit Adressen und Öffnungszeiten von Benedict, beim Corner House auch Küche und Happy Hour. Weiter erfunden: Beschreibungen, Ausstattung, Luisa, ruhige Tage, Vorteile, Events, die übrigen Deals, Fundsachen, Kennzahlen.
+- **MOOSI vorübergehend geschlossen:** eigener Zustand (`paused`), keine Wochenzeiten, der Platz im Pass bleibt. Gemeinsame Abende zählen nur, wer mitmacht („vier Bars“).
+- **Happy Hour:** mehrere Zeitfenster je Wochentag (Corner House freitags und samstags eine Stunde später).
+- **Plan:** Straßenzüge und Fußwege nach OpenStreetMap, schematisch gestreckt. Alle fünf liegen auf rund 300 Metern.
+
 ## Offen
 
 - Startscreen: Bierdeckel, Nachtachse oder Fenster (alle drei im Prototyp umschaltbar).
 - Name (Boazn, Nachtmoos, „Wo was Moos?“) und Stufen-Namen, einzeln durchzusehen.
 - Check-in: welche der vier Wege (QR, NFC-Stempel, Gästekarte, Papierpass). Abwägung auf dem Board im Abschnitt „Check-in“.
 - Wer Merch bezahlt, das keiner Bar allein gehört.
+- Küche und Happy Hour bei den anderen Bars („individueller“): feste Zeiten je Wochentag (kann das Modell) oder von Abend zu Abend neu (dann ein „Happy Hour jetzt“ und „Küche heute bis …“ an der Theke)?
+- Pin bei pausierter Bar: Solange das MOOSI zu ist, sind fünf Stempel nicht zu schaffen.
 - Kanon-Frage: Auf Tinte verschwindet das neunte Stripe-Segment (`rb-9`, #1a1a1a) im Grund. Bleibt so, bis im Repo `moosburg-design` entschieden ist, ob dunkle Gründe eine Regel bekommen.
 - Domain bzw. eigener Namespace. Vor dem Status-Programm mit echten Gästen entscheiden: Installation, lokaler Speicher und Push hängen am Origin und ziehen nicht mit um.
 

@@ -22,8 +22,8 @@ import {
 import { BAR, EVENT_KIND, type BarEvent, type BarId, type Deal, type EventKind, type Feature } from "@/data/demo";
 import { useApp, useBarNow } from "@/lib/store";
 import { useNav } from "@/lib/nav";
-import { hhmm, inMinutes, nightOf, parse, remaining, toMin, weekday } from "@/lib/zeit";
-import { BarMark, Sticker, cx, useBarColor } from "@/ui/kit";
+import { dayRanges, hhmm, inMinutes, nightOf, parse, remaining, toMin, weekday } from "@/lib/zeit";
+import { BarMark, Sticker, cx, nBars, useBarColor } from "@/ui/kit";
 
 export const FEATURE: Record<Feature, { label: string; icon: Icon }> = {
   karte: { label: "Kartenzahlung", icon: CreditCard },
@@ -58,6 +58,7 @@ export function useStatusText(id: BarId) {
   if (s.kind === "open") return { main: `bis ${hhmm(s.closes)}`, sub: remaining(now, s.closes), on: true };
   if (s.kind === "later") return { main: `ab ${hhmm(s.opens)}`, sub: inMinutes(now, s.opens), on: false };
   if (s.kind === "ended") return { main: "schon zu", sub: `seit ${hhmm(s.closed)}`, on: false };
+  if (s.kind === "closed" && s.paused) return { main: "vorübergehend zu", sub: "bis auf Weiteres", on: false };
   return { main: "heute zu", sub: s.note ?? "Ruhetag", on: false };
 }
 
@@ -107,7 +108,7 @@ export function EventRow({ e, showDay }: { e: BarEvent; showDay?: boolean }) {
           <I size={15} weight="bold" />
           {EVENT_KIND[e.kind]}
           <span aria-hidden>·</span>
-          {e.joint ? "alle fünf Bars" : e.bars.map((b) => BAR[b].name).join(", ")}
+          {e.joint ? nBars(e.bars.length) : e.bars.map((b) => BAR[b].name).join(", ")}
           {e.adult && <Sticker tone="plain" rotate={0} className="ml-0.5">ab 18</Sticker>}
           {running && <Sticker tone="lit" rotate={-2}>läuft</Sticker>}
         </span>
@@ -135,15 +136,17 @@ export function dealNow(d: Deal, now: Date, left?: number) {
     const when = daysAway === 0 ? `bis ${hhmm(until)}` : daysAway < 7 ? `bis ${["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"][weekday(until) - 1]}` : "";
     return { active, when, left };
   }
-  if (d.type === "happy_hour" && d.window) {
-    const night = nightOf(now);
-    const day = weekday(night);
-    const min = (now.getHours() * 60 + now.getMinutes() + 24 * 60 - 6 * 60) % (24 * 60);
-    const from = (toMin(d.window.from) + 24 * 60 - 6 * 60) % (24 * 60);
-    const to = (toMin(d.window.to) + 24 * 60 - 6 * 60) % (24 * 60);
-    const active = d.window.days.includes(day) && min >= from && min < to;
+  if (d.type === "happy_hour" && d.windows) {
+    const day = weekday(nightOf(now));
+    // Minuten seit 06:00, damit ein Fenster über Mitternacht zum Abend davor gehört.
+    const shift = (m: number) => (m + 24 * 60 - 6 * 60) % (24 * 60);
+    const min = shift(now.getHours() * 60 + now.getMinutes());
+    const w = d.windows.find((x) => x.days.includes(day));
+    const to = w ? shift(toMin(w.to)) : 0;
+    const active = !!w && min >= shift(toMin(w.from)) && min < to;
     const end = new Date(now.getTime() + (to - min) * 60_000);
-    return { active, when: active ? remaining(now, end).replace("noch", "läuft noch") : `${d.window.from}–${d.window.to} Uhr`, left: undefined };
+    const plan = d.windows.map((x) => `${dayRanges(x.days)} ${x.from}–${x.to}`).join(" · ");
+    return { active, when: active ? remaining(now, end).replace("noch", "läuft noch") : plan, left: undefined };
   }
   return { active: true, when: "immer", left: undefined };
 }
@@ -201,7 +204,7 @@ export function FeatureList({ id }: { id: BarId }) {
 export function Foot() {
   return (
     <p className="px-5 pb-10 pt-8 text-[0.75rem] leading-relaxed text-fg-3">
-      Platzhalter-Daten: Bars, Zeiten, Events und Deals sind erfunden. Ein gemeinsames Projekt der Moosburger Nachtgastro, Entwurf.
+      Bars und Öffnungszeiten sind echt, Beschreibungen, Ausstattung, Events und Deals erfunden. Ein gemeinsames Projekt der Moosburger Nachtgastro, Entwurf.
     </p>
   );
 }

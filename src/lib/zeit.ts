@@ -56,9 +56,10 @@ export type OpenState =
   | { kind: "open"; closes: Date; opened: Date; note?: string }
   | { kind: "later"; opens: Date; closes: Date; note?: string }
   | { kind: "ended"; closed: Date }
-  | { kind: "closed"; note?: string };
+  | { kind: "closed"; note?: string; paused?: boolean };
 
 export function openState(bar: Bar, overrides: Override[], now: Date): OpenState {
+  if (bar.paused) return { kind: "closed", paused: true };
   const night = nightOf(now);
   const s = sessionFor(bar.hours, overrides.filter((o) => o.bar === bar.id), night);
   if (s === "closed") {
@@ -118,6 +119,18 @@ const MONTHS = [
 export const dayName = (d: Date) => DAYS[weekday(d) - 1];
 export const dayShort = (n: number) => DAYS_SHORT[n - 1];
 export const dayLong = (n: number) => DAYS[n - 1];
+/** [2, 3, 4, 7] → „Di–Do, So“. Ab drei Tagen am Stück ein Bereich. */
+export function dayRanges(days: number[]) {
+  const s = [...days].sort((a, b) => a - b);
+  const out: string[] = [];
+  for (let i = 0; i < s.length; ) {
+    let j = i;
+    while (j + 1 < s.length && s[j + 1] === s[j] + 1) j++;
+    out.push(j - i >= 2 ? `${dayShort(s[i])}–${dayShort(s[j])}` : s.slice(i, j + 1).map(dayShort).join(", "));
+    i = j + 1;
+  }
+  return out.join(", ");
+}
 export const monthName = (d: Date) => MONTHS[d.getMonth()];
 /** „Freitag, 4. Dezember“ (Monate ausgeschrieben, Kanon-Regel) */
 export const dateLong = (d: Date) => `${dayName(d)}, ${d.getDate()}. ${monthName(d)}`;

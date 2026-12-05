@@ -56,7 +56,7 @@ export function Shell({ route }: { route: string }) {
           <div data-theme="tinte">
             <Wordmark size={30} />
             <p className="mt-2 text-[0.875rem] leading-snug text-[#a39c90]">
-              Klickbarer Prototyp. {route.startsWith("wirt") ? "Wirt-Bereich" : "Gast-App"}, Platzhalter-Daten.
+              Klickbarer Prototyp. {route.startsWith("wirt") ? "Wirt-Bereich" : "Gast-App"}. Bars und Zeiten echt, Events und Deals erfunden.
             </p>
           </div>
           <div className="flex gap-1 rounded-lg bg-[#1c1c1c] p-1">

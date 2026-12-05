@@ -3,21 +3,22 @@
 
 import {
   BatteryHigh,
-  Bird,
-  BeerStein,
   CalendarDots,
   CaretLeft,
   CellSignalHigh,
   ChartBar,
-  LampPendant,
+  Confetti,
+  House,
   List,
   MoonStars,
+  MusicNotes,
+  Plant,
   QrCode,
   Scan,
   Stamp,
   Storefront,
-  Target,
   WifiHigh,
+  Wind,
   type Icon,
 } from "@phosphor-icons/react";
 import { createContext, useContext, useId, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
@@ -43,12 +44,19 @@ export function useBarColor(id: BarId) {
 }
 
 export const BAR_ICON: Record<BarIcon, Icon> = {
-  bird: Bird,
-  stein: BeerStein,
-  target: Target,
-  lamp: LampPendant,
-  moon: MoonStars,
+  notes: MusicNotes,
+  confetti: Confetti,
+  house: House,
+  smoke: Wind,
+  sprout: Plant,
 };
+
+/** „das LariFari“, „der Jazz Club Hirsch“ */
+export const theBar = (id: BarId) => `${BAR[id].article} ${BAR[id].name}`;
+/** „im LariFari“ */
+export const inBar = (id: BarId) => `${BAR[id].article === "die" ? "in der" : "im"} ${BAR[id].name}`;
+/** „vier Bars“ für gemeinsame Abende: Wer pausiert, ist nicht dabei. */
+export const nBars = (n: number) => `${["keine", "eine", "zwei", "drei", "vier", "fünf"][n]} Bars`;
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 

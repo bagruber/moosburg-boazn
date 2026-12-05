@@ -133,7 +133,7 @@ export function Code({ method: forced }: { method?: CheckinMethod }) {
   const app = useApp();
   const nav = useNav();
   const method = forced ?? app.method;
-  const next: BarId = BARS.find((b) => !app.stamps.includes(b.id))?.id ?? "eule";
+  const next: BarId = BARS.find((b) => !b.paused && !app.stamps.includes(b.id))?.id ?? "larifari";
   return (
     <Screen title="Dein Code" tabs="gast" active="code">
       <div className="mx-5 mt-2 grid grid-cols-4 gap-1 rounded-lg bg-surface p-1" role="tablist" aria-label="Wie du dich ausweist">
@@ -176,7 +176,7 @@ export function Gestempelt() {
   const app = useApp();
   const nav = useNav();
   const [replay, setReplay] = useState(0);
-  const bar: BarId = app.lastStamp?.bar ?? "keller";
+  const bar: BarId = app.lastStamp?.bar ?? "larifari";
   const first = app.lastStamp ? app.lastStamp.first : true;
   const stamps = app.stamps.includes(bar) ? app.stamps : [...app.stamps, bar];
   const left = 5 - stamps.length;
@@ -231,7 +231,7 @@ export function Gestempelt() {
 export function Einloesen() {
   const app = useApp();
   const t = useTick();
-  const [bar, setBar] = useState<BarId>("laterne");
+  const [bar, setBar] = useState<BarId>("hirsch");
   const [done, setDone] = useState(false);
   const d = new Date(t);
   return (

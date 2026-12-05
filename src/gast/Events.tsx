@@ -4,7 +4,7 @@ import { BAR, EVENT_KIND, type BarEvent, type BarId, type EventKind } from "@/da
 import { useApp } from "@/lib/store";
 import { useNav } from "@/lib/nav";
 import { dateLong, hhmm, nightOf, parse, relDay } from "@/lib/zeit";
-import { BarMark, Button, Screen, SectionHead, Sticker, cx, useBarColor } from "@/ui/kit";
+import { BarMark, Button, Screen, SectionHead, Sticker, cx, nBars, useBarColor } from "@/ui/kit";
 import { EventRow, Foot, KIND_ICON } from "./parts";
 
 const KINDS: (EventKind | "alle")[] = ["alle", "live", "dj", "quiz", "sport", "schafkopf", "turnier", "karaoke"];
@@ -75,19 +75,17 @@ export function Events() {
 }
 
 const RALLYE = [
-  { bar: "amsel", task: "Welche Zutat steckt in jedem Haussirup? Die Bedienung verrät es nur auf Bairisch." },
-  { bar: "krug", task: "Ein Spiel Schafkopf gegen den Stammtisch, verlieren zählt auch." },
-  { bar: "keller", task: "Drei Pfeile, eine Zahl über 60." },
-  { bar: "laterne", task: "Das Lied des Acts erraten, nach vier Takten." },
-  { bar: "eule", task: "Ein Foto vom Mond über dem Stadtplatz, an der Theke zeigen." },
+  { bar: "mog", task: "Wofür steht die 68? Die Bedienung verrät es nur auf Bairisch." },
+  { bar: "corner", task: "Ein Spiel Schafkopf gegen den Stammtisch, verlieren zählt auch." },
+  { bar: "larifari", task: "Drei Pfeile, eine Zahl über 60." },
+  { bar: "hirsch", task: "Das Stück der Band erraten, nach vier Takten." },
 ] as const;
 
 const ACTS: Record<string, string> = {
-  amsel: "DJ Mira, leise Platten",
-  krug: "Stubnmusi Moosburg",
-  keller: "Dart-Schnupperkurs",
-  laterne: "Isarblech, zwei Sets",
-  eule: "Karaoke ab Mitternacht",
+  mog: "DJ Mira, leise Platten",
+  corner: "Stubnmusi Moosburg",
+  larifari: "Dart-Schnupperkurs, ab Mitternacht Karaoke",
+  hirsch: "Isarblech, zwei Sets",
 };
 
 export function EventDetail({ id }: { id: string }) {
@@ -119,7 +117,7 @@ export function EventDetail({ id }: { id: string }) {
         </p>
         <p className={cx("mt-1 flex items-center gap-1.5 text-[0.9375rem]", e.joint ? "text-on-band-2" : "text-fg-2")}>
           <I size={16} weight="bold" style={e.joint ? undefined : { color: c }} />
-          {e.joint ? "Alle fünf zusammen" : `${EVENT_KIND[e.kind]} · ${e.bars.map((b) => BAR[b].name).join(" und ")}`}
+          {e.joint ? `${nBars(e.bars.length).replace(/^./, (c) => c.toUpperCase())} zusammen` : `${EVENT_KIND[e.kind]} · ${e.bars.map((b) => BAR[b].name).join(" und ")}`}
         </p>
         {e.adult && (
           <Sticker tone="plain" rotate={-2} className="mt-3">
@@ -167,7 +165,7 @@ export function EventDetail({ id }: { id: string }) {
           </ul>
           <SectionHead>Rallye</SectionHead>
           <p className="px-5 text-[0.9375rem] leading-relaxed text-fg-2">
-            In jeder Bar eine Aufgabe, keine davon mit Trinken. Wer alle fünf schafft, bekommt den Abzeichen-Stempel „Kneipennacht 2026“ und kommt in die
+            In jeder Bar eine Aufgabe, keine davon mit Trinken. Wer alle schafft, bekommt den Abzeichen-Stempel „Kneipennacht 2026“ und kommt in die
             Verlosung für das Kneipenfest.
           </p>
           <ol className="mt-3 space-y-2 px-5">
@@ -184,7 +182,7 @@ export function EventDetail({ id }: { id: string }) {
           <SectionHead>Bändchen</SectionHead>
           <p className="flex items-start gap-3 px-5 text-[0.9375rem] leading-relaxed text-fg-2">
             <Ticket size={22} className="mt-0.5 shrink-0 text-fg" />
-            An jeder Theke erhältlich. Auf dem Bändchen steht ein Code: Wer ihn in der App scannt, bekommt den Event-Bonus, ohne dass an fünf Theken
+            An jeder Theke erhältlich. Auf dem Bändchen steht ein Code: Wer ihn in der App scannt, bekommt den Event-Bonus, ohne dass an jeder Theke
             gescannt werden muss.
           </p>
         </>
@@ -213,23 +211,23 @@ export function EventDetail({ id }: { id: string }) {
 }
 
 const TEAMS: { name: string; pts: number[]; home: BarId }[] = [
-  { name: "Wissen ist Moos", pts: [42, 38, 45], home: "laterne" },
-  { name: "Die Zuagroastn", pts: [39, 41, 40], home: "amsel" },
-  { name: "Quizzly Bears", pts: [44, 31, 39], home: "laterne" },
-  { name: "Stammtisch Ost", pts: [30, 36, 37], home: "krug" },
-  { name: "Ratefüchse", pts: [33, 29, 35], home: "eule" },
-  { name: "Bierdeckelphilosophen", pts: [28, 34, 30], home: "keller" },
+  { name: "Wissen ist Moos", pts: [42, 38, 45], home: "hirsch" },
+  { name: "Die Zuagroastn", pts: [39, 41, 40], home: "corner" },
+  { name: "Quizzly Bears", pts: [44, 31, 39], home: "hirsch" },
+  { name: "Stammtisch Ost", pts: [30, 36, 37], home: "corner" },
+  { name: "Ratefüchse", pts: [33, 29, 35], home: "mog" },
+  { name: "Bierdeckelphilosophen", pts: [28, 34, 30], home: "larifari" },
 ];
 
 const ROUNDS = [
-  { n: 1, bar: "laterne", date: "Oktober" },
-  { n: 2, bar: "amsel", date: "Oktober" },
-  { n: 3, bar: "krug", date: "November" },
-  { n: 4, bar: "laterne", date: "9. Dezember" },
-  { n: 5, bar: "amsel", date: "13. Januar" },
-  { n: 6, bar: "keller", date: "Februar" },
-  { n: 7, bar: "eule", date: "März" },
-  { n: 8, bar: "laterne", date: "Finale, April" },
+  { n: 1, bar: "hirsch", date: "Oktober" },
+  { n: 2, bar: "mog", date: "Oktober" },
+  { n: 3, bar: "corner", date: "November" },
+  { n: 4, bar: "hirsch", date: "9. Dezember" },
+  { n: 5, bar: "corner", date: "13. Januar" },
+  { n: 6, bar: "larifari", date: "Februar" },
+  { n: 7, bar: "mog", date: "März" },
+  { n: 8, bar: "hirsch", date: "Finale, April" },
 ] as const;
 
 export function QuizLiga() {

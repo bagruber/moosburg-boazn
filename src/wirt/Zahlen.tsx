@@ -3,7 +3,7 @@ import { useState } from "react";
 import { BAR, LEVELS, PERKS, STATS } from "@/data/demo";
 import { useApp } from "@/lib/store";
 import { dateShort, dayLong, dayShort, nightOf } from "@/lib/zeit";
-import { Button, SectionHead, cx } from "@/ui/kit";
+import { Button, SectionHead, cx, inBar } from "@/ui/kit";
 import { Chip, Note, WirtScreen, inputCls, useSnack } from "./parts";
 
 /** Besuche je Wochentag: eine Reihe, eine Farbe, Wert nur am höchsten Balken
@@ -150,7 +150,7 @@ export function Perks() {
   return (
     <WirtScreen title="Was ein Level bringt" active="zahlen">
       <p className="px-5 pt-4 text-[0.9375rem] leading-snug text-fg-2">
-        Das Level gilt in allen Bars. Was es bei {bar.name === "Zum Krug" ? "euch im Krug" : `euch in der ${bar.name}`} bringt, legt ihr hier fest.
+        Das Level gilt in allen Bars. Was es bei euch {inBar(bar.id)} bringt, legt ihr hier fest.
       </p>
       <ul className="mx-4 mt-4 space-y-2.5">
         {LEVELS.map((l) => (

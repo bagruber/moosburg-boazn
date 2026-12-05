@@ -4,7 +4,7 @@ import { BAR, BARS, HOMEWARD, type BarId, type Feature } from "@/data/demo";
 import { sortByClosing, useApp, useBarNow, type StartVariant } from "@/lib/store";
 import { useNav } from "@/lib/nav";
 import { dateLong, hhmm, kitchenOpen, nightOf, openState, parse, sessionFor, weekday } from "@/lib/zeit";
-import { BarMark, Screen, SectionHead, Sticker, Wordmark, cx, useBarColor } from "@/ui/kit";
+import { BarMark, Screen, SectionHead, Sticker, Wordmark, cx, nBars, theBar, useBarColor } from "@/ui/kit";
 import { EventRow, Flags, Foot, dealNow, useStatusText } from "./parts";
 
 const WORDS = ["Keine", "Eine", "Zwei", "Drei", "Vier", "Alle fünf"];
@@ -46,12 +46,12 @@ function Summary() {
     const lastClose = last.s.kind === "open" ? hhmm(last.s.closes) : "";
     text =
       open.length === 1
-        ? `Nur ${last.b.name === "Zum Krug" ? "der Krug" : `die ${last.b.name}`} hat offen, bis ${lastClose}.`
-        : `${WORDS[open.length]} haben offen. Am längsten ${last.b.name === "Zum Krug" ? "der Krug" : `die ${last.b.name}`}, bis ${lastClose}.`;
+        ? `Nur ${theBar(last.b.id)} hat offen, bis ${lastClose}.`
+        : `${WORDS[open.length]} haben offen. Am längsten ${theBar(last.b.id)}, bis ${lastClose}.`;
     if (later.length) text += ` ${WORDS[later.length]} ${later.length === 1 ? "macht" : "machen"} noch auf.`;
   } else if (later.length) {
     const first = later.reduce((a, x) => (x.s.kind === "later" && a.s.kind === "later" && x.s.opens < a.s.opens ? x : a));
-    text = `Noch hat keine offen. Als Erstes die ${first.b.name}, ab ${first.s.kind === "later" ? hhmm(first.s.opens) : ""}.`;
+    text = `Noch hat keine offen. Als Erstes ${theBar(first.b.id)}, ab ${first.s.kind === "later" ? hhmm(first.s.opens) : ""}.`;
   } else text = "Für heute ist überall zu.";
   return (
     <p className="display px-5 pb-1 pt-4 text-[1.5rem] font-medium leading-[1.2] text-fg" style={{ fontVariationSettings: '"opsz" 36', textWrap: "balance" }}>
@@ -112,7 +112,8 @@ function Deckel({ match }: { match(id: BarId): boolean }) {
   const order = useOrder();
   const open = order.filter((id) => openState(BAR[id], overrides, now).kind === "open");
   const later = order.filter((id) => openState(BAR[id], overrides, now).kind === "later");
-  const shut = order.filter((id) => ["closed", "ended"].includes(openState(BAR[id], overrides, now).kind));
+  const shut = order.filter((id) => !BAR[id].paused && ["closed", "ended"].includes(openState(BAR[id], overrides, now).kind));
+  const paused = order.filter((id) => BAR[id].paused);
   return (
     <>
       {open.length > 0 && (
@@ -142,6 +143,19 @@ function Deckel({ match }: { match(id: BarId): boolean }) {
                 {BAR[id].name}
               </button>
               {i < shut.length - 1 ? ", " : ""}
+            </span>
+          ))}
+        </p>
+      )}
+      {paused.length > 0 && (
+        <p className="px-5 pt-1.5 text-[0.875rem] text-fg-3">
+          <span className="font-semibold">Vorübergehend zu: </span>
+          {paused.map((id, i) => (
+            <span key={id}>
+              <button type="button" onClick={() => nav.go(`gast/bar/${id}`)} className="underline decoration-line underline-offset-4 hover:text-fg-2">
+                {BAR[id].name}
+              </button>
+              {i < paused.length - 1 ? ", " : ""}
             </span>
           ))}
         </p>
@@ -359,7 +373,7 @@ function Fenster({ match }: { match(id: BarId): boolean }) {
           <li key={p.id} className="min-w-0">
             <button type="button" onClick={() => nav.go(`gast/bar/${p.id}`)} className="block w-full pr-1 pt-1.5 text-left">
               <span className="display block text-[0.75rem] font-semibold leading-tight [overflow-wrap:anywhere] [hyphens:manual]" lang="de">
-                {p.id === "keller" ? "Keller­stüberl" : BAR[p.id].name}
+                {BAR[p.id].name}
               </span>
               <FensterTime id={p.id} />
             </button>
@@ -449,7 +463,7 @@ export function Heute({ variant: forced }: { variant?: StartVariant }) {
             {joint.title}
           </span>
           <span className="nums mt-1 flex items-center gap-2 text-[0.9375rem]">
-            {dateLong(parse(joint.starts))}, ab {hhmm(parse(joint.starts))}, alle fünf Bars <ArrowRight size={16} weight="bold" />
+            {dateLong(parse(joint.starts))}, ab {hhmm(parse(joint.starts))}, {nBars(joint.bars.length)} <ArrowRight size={16} weight="bold" />
           </span>
           <span className="mt-3 flex gap-1.5">
             {joint.bars.map((b, i) => (

@@ -54,12 +54,12 @@ export function Bierdeckel() {
               <BarMark
                 key={id}
                 id={id}
-                variant={id === "laterne" ? "stamp" : "slot"}
-                size={id === "laterne" ? 84 : 72}
-                rotate={id === "laterne" ? -12 : 0}
+                variant={id === "hirsch" ? "stamp" : "slot"}
+                size={id === "hirsch" ? 84 : 72}
+                rotate={id === "hirsch" ? -12 : 0}
                 color={day(id)}
                 className="absolute"
-                style={{ left: pos[i][0] - (id === "laterne" ? 42 : 36), top: pos[i][1] - (id === "laterne" ? 42 : 36) }}
+                style={{ left: pos[i][0] - (id === "hirsch" ? 42 : 36), top: pos[i][1] - (id === "hirsch" ? 42 : 36) }}
               />
             ))}
           </div>
@@ -86,7 +86,7 @@ export function Bierdeckel() {
 /* ---------- Papierpass ---------- */
 
 export function Papierpass() {
-  const stamped: Partial<Record<BarId, number>> = { amsel: -8, krug: 6, laterne: -3 };
+  const stamped: Partial<Record<BarId, number>> = { mog: -8, corner: 6, hirsch: -3 };
   return (
     <Table w={960} h={400}>
       <div
@@ -223,7 +223,7 @@ function StampDrawing() {
         <rect x="40" y="330" width="230" height="96" rx="8" fill={CREAM} stroke={INK} strokeWidth="2.5" />
         <line x1="155" y1="336" x2="155" y2="420" stroke={INK} strokeWidth="1.5" strokeDasharray="4 5" />
         <foreignObject x="176" y="342" width="76" height="76">
-          <BarMark id="laterne" variant="stamp" size={72} rotate={-10} color={day("laterne")} />
+          <BarMark id="hirsch" variant="stamp" size={72} rotate={-10} color={day("hirsch")} />
         </foreignObject>
         <circle cx="96" cy="378" r="26" fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="3 4" />
       </g>
@@ -424,11 +424,11 @@ function Cut({ children, className, style, round = true }: { children: React.Rea
 
 export function Sticker() {
   const spots: { id: BarId; x: number; y: number; r: number }[] = [
-    { id: "amsel", x: 56, y: 60, r: -8 },
-    { id: "krug", x: 222, y: 46, r: 6 },
-    { id: "keller", x: 400, y: 66, r: -4 },
-    { id: "laterne", x: 74, y: 250, r: 9 },
-    { id: "eule", x: 252, y: 236, r: -10 },
+    { id: "mog", x: 56, y: 60, r: -8 },
+    { id: "corner", x: 222, y: 46, r: 6 },
+    { id: "larifari", x: 400, y: 66, r: -4 },
+    { id: "hirsch", x: 74, y: 250, r: 9 },
+    { id: "moosi", x: 252, y: 236, r: -10 },
   ];
   return (
     <Table w={800} h={560}>

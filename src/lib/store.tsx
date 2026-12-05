@@ -42,7 +42,7 @@ const noSignals = (): Record<BarId, Signals> =>
 const presetSignals = (p: PresetId) => {
   const s = noSignals();
   if (p === "sa-nacht") {
-    s.amsel.lastRound = true;
+    s.larifari.lastRound = true;
   }
   return s;
 };
@@ -129,7 +129,7 @@ export function AppProvider({ children, initial, sync }: { children: ReactNode; 
     extraDeals: [],
     extraEvents: [],
     lost: [...LOST],
-    myBar: initial?.myBar ?? "laterne",
+    myBar: initial?.myBar ?? "hirsch",
     method: initial?.method ?? "qr",
     lastStamp: initial?.lastStamp ?? null,
     };
